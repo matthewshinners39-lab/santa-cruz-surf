@@ -1,15 +1,15 @@
 # Santa Cruz surf, live
 
-A map of twelve Santa Cruz surf breaks with live swell, wind and tide. It is a plain static site: `index.html`, `about.html` and `privacy.html`. Any static host can serve it.
+A map of twelve Santa Cruz surf breaks with live swell, wind and tide. It is a plain static site: `index.html`, `about.html` and `privacy.html`. It is hosted on Cloudflare Pages (project `santacruzsurfmap`), which publishes every push to `main`. Any static host can serve it, but the buoy reading needs Cloudflare; without it the page shows the Monterey gauge only.
 
 ## Data
-Each time the page opens, the visitor's browser downloads the latest data directly. No server, account or API key is needed. All live data is US government data, which may be used commercially.
+Each time the page opens, the visitor's browser downloads the latest data directly. No account or API key is needed. All live data is US government data, which may be used commercially.
 
 | Data | Source |
 |---|---|
 | Swell, wind, air temperature, cloud, weather | National Weather Service grid (`api.weather.gov/gridpoints/MTR/…`), one open-water cell per break |
 | High and low tides | NOAA CO-OPS stations 9413745 (Santa Cruz) and 9413450 (Monterey) |
-| Measured water temperature | NOAA CO-OPS 9413450, Monterey harbor |
+| Measured water temperature | NDBC buoy 46236 through `functions/api/buoy.js`, and NOAA CO-OPS 9413450, Monterey harbor |
 | Marine forecast text | National Weather Service zones PZZ535 and PZZ565 |
 
 - **Range:** the timeline ends where the swell forecast ends, usually about five days ahead. Swell comes in steps of about 1 ft and 6 hours.

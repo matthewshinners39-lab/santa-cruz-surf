@@ -52,7 +52,7 @@ h1{font-size:clamp(34px,5vw,52px)}
 .big small{font-size:.45em;color:#bcd7e3;font-weight:600}
 .big svg{align-self:center;flex:none}
 .sub{font-size:14px;color:#bcd7e3;margin-top:4px}
-.sub em{font-style:normal;color:#ffb19f}
+.sub a{color:inherit}.sub em{font-style:normal;color:#ffb19f}
 section.band{padding:28px 0 8px}
 section.band h2{font-size:32px}
 section.band>.wrap>p{margin:4px 0 12px;color:var(--mute);max-width:70ch}
@@ -161,7 +161,7 @@ const ADS={client:'',slot:''};
 /* ---------- live data: NWS forecast grid + NOAA tides (US government, public domain) ---------- */
 // One 2.5 km NWS grid cell (office MTR) of open water per break, in BEACHES order. Cells on land report no surf.
 const CELLS=['83,74','87,67','90,66','90,66','91,66','91,66','92,66','93,65','93,66','94,66','96,64','97,62'];
-const KEY='sc-surf-v2',FRESH=18e5;
+const KEY='sc-surf-v3',FRESH=18e5;
 const msg=$=>{const el=document.getElementById('loading');if(el)el.innerHTML=$};
 async function getJSON(u,tries=1){for(let i=1;;i++){try{const r=await fetch(u);if(!r.ok)throw new Error(new URL(u).host+' answered '+r.status);return await r.json()}catch(e){if(i>=tries)throw e;await new Promise(f=>setTimeout(f,900*i))}}}
 const pfmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -192,10 +192,11 @@ async function load(){
  const day0=pacific(Date.now()).slice(0,10),t0=wall(day0+'T00:00'),nowI=(wall(pacific(Date.now()))-t0)/36e5,uniq=[...new Set(CELLS)];
  const b=addDay(day0,-1).replace(/-/g,''),e=addDay(day0,9).replace(/-/g,''),coops='https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?',tail='&time_zone=lst_ldt&units=english&format=json&application=sc_surf_map';
  const tideURL=s=>`${coops}product=predictions&station=${s}&begin_date=${b}&end_date=${e}&datum=MLLW&interval=hilo${tail}`;
- const[grids,[sc,mo,wt,n1,n2]]=await Promise.all([
+ const[grids,[sc,mo,wt,n1,n2,by]]=await Promise.all([
   Promise.allSettled(uniq.map(c=>getJSON(`https://api.weather.gov/gridpoints/MTR/${c}`,3).then(j=>parseCell(j,t0)))),
   Promise.allSettled([getJSON(tideURL('9413745'),2),getJSON(tideURL('9413450'),2),getJSON(`${coops}product=water_temperature&station=9413450&date=latest${tail}`),
-   getJSON('https://api.weather.gov/zones/forecast/PZZ535/forecast'),getJSON('https://api.weather.gov/zones/forecast/PZZ565/forecast')])]);
+   getJSON('https://api.weather.gov/zones/forecast/PZZ535/forecast'),getJSON('https://api.weather.gov/zones/forecast/PZZ565/forecast'),
+   getJSON(new URL('api/buoy',location.href).href)])]);
  if(sc.status!=='fulfilled'||!sc.value.predictions)throw new Error('NOAA tide predictions are unavailable');
  const good=[];grids.forEach((g,i)=>{if(g.status==='fulfilled'&&g.value.end-Math.max(nowI,g.value.first)>=12)good.push(i)});
  if(good.length<uniq.length/2){const bad=grids.find(g=>g.status==='rejected');throw new Error(bad?String(bad.reason.message):'The National Weather Service swell forecast is incomplete right now')}
@@ -206,11 +207,11 @@ async function load(){
  const days=[];for(let d=0;d*24<n;d++)days.push(addDay(day0,d));const suns=days.map(sunTimes);
  const hl=r=>r.value.predictions.map(p=>[p.t,+(+p.v).toFixed(2),p.type]);
  const nws=[n1,n2].map((r,i)=>r.status==='fulfilled'&&r.value.properties?{zone:i?'PZZ565':'PZZ535',updated:pacific(Date.parse(r.value.properties.updated)),periods:r.value.properties.periods.slice(0,4).map(p=>[p.name,p.detailedForecast])}:{zone:i?'PZZ565':'PZZ535',updated:null,periods:[]});
- const g=wt.status==='fulfilled'&&wt.value.data?wt.value.data[0]:null,now=Date.now();
+ const g=wt.status==='fulfilled'&&wt.value.data?wt.value.data[0]:null,now=Date.now(),bv=by.status==='fulfilled'&&Number.isFinite(by.value.f)?by.value:null;
  const D={fetchedAt:pacific(now),off:Math.round((wall(pacific(now))-now)/36e5),start:day0+'T00:00',first,n,cells:use.map(u=>cut(u.c)),wx:use.map(u=>cut(u.w)),beachCell,borrowed,
   days,rise:suns.map(s=>s[0]),set:suns.map(s=>s[1]),
-  tides:{sc:hl(sc),mo:mo.status==='fulfilled'&&mo.value.predictions?hl(mo):hl(sc)},obs:{gauge:g&&g.v?{t:g.t.replace(' ','T'),f:+g.v}:null},nws};
- try{localStorage.removeItem('sc-surf-v1');localStorage.setItem(KEY,JSON.stringify({at:now,D}))}catch(e){}
+  tides:{sc:hl(sc),mo:mo.status==='fulfilled'&&mo.value.predictions?hl(mo):hl(sc)},obs:{gauge:g&&g.v?{t:g.t.replace(' ','T'),f:+g.v}:null,buoy:bv?{t:pacific(Date.parse(bv.time)),f:bv.f}:null},nws};
+ try{localStorage.removeItem('sc-surf-v2');localStorage.setItem(KEY,JSON.stringify({at:now,D}))}catch(e){}
  return{at:now,D}}
 let D,loadedAt;try{({D,at:loadedAt}=await load())}catch(err){msg(`Could not load live conditions: ${String(err.message).replace(/[<>&]/g,'')}. The data service may be down for a moment, or your connection may have dropped. <button onclick="location.reload()">Try again</button>`);return}
 D.geo=GEO;document.getElementById('loading').remove();
@@ -303,7 +304,12 @@ $('zTown').addEventListener('click',()=>{zoom=ZT;$('zTown').classList.add('on');
 
 const arrow=d=>`<svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true"><circle r="16" fill="none" stroke="#3a7396"/><path d="M0-12L6 8 0 4-6 8z" fill="#ff9a82" transform="rotate(${(+d+180)%360})"/></svg>`;
 const card=([h,b,s])=>`<div class="st"><h2>${h}</h2><div class="big">${b}</div><div class="sub">${s}</div></div>`;
-function waterCard(){const g=D.obs.gauge;return['Water temperature, Monterey',g?`${g.f.toFixed(0)}<small>°F</small>`:'–',g?`Latest measured reading (${g.f}°F) from the NOAA gauge in Monterey harbor, ${esc(dayhr(ix(g.t)))}. That is across the bay, so water at the Santa Cruz breaks can differ.`:'The NOAA gauge in Monterey has no reading right now.']}
+const BUOY=[36.759,-121.95];
+function waterCard(){const g=D.obs.gauge,y=D.obs.buoy,w=y||g,p=B||BI['steamer-lane'],when=o=>esc(dayhr(ix(o.t)));
+ const mi=Math.round(Math.hypot((p.lat-BUOY[0])*69,(p.lon-BUOY[1])*69*Math.cos(p.lat*Math.PI/180)));
+ const by=y?`Measured ${y.f.toFixed(1)}°F at <a href="https://www.ndbc.noaa.gov/station_page.php?station=46236">buoy 46236</a> in Monterey Bay, about ${mi} miles from ${B?esc(B.name):'Santa Cruz'}, ${when(y)}. `:'';
+ const mo=g?`${y?'':'Measured '}${g.f.toFixed(1)}°F at the Monterey harbor gauge, ${when(g)}. `:'';
+ return['Water temperature',w?`${w.f.toFixed(0)}<small>°F</small>`:'–',w?by+mo+'Water at the beach can differ.':'No measured reading is available right now.']}
 function tideTxt(tv,t){const nx=tv.next;return nx?`Next ${nx.k==='H'?'high':'low'} ${nx.v.toFixed(1)} ft at ${esc(clock(nx.t))}${Math.floor(nx.t/24)!==Math.floor(t/24)?' '+esc(dfmt(nx.t,{weekday:'short'})):''}.`:'No later tide loaded.'}
 function sunTxt(sn,t){return`Sunrise ${esc(clock(sn.r))}, sunset ${esc(clock(sn.s))}. ${t>=sn.r&&t<=sn.s?`${(sn.s-t).toFixed(1)} h of light left.`:t<sn.r?`First light in ${(sn.r-t).toFixed(1)} h.`:'After dark.'}`}
 function mapStats(){const t=cur,town=D.cells[D.beachCell[5]],w=D.wx[D.beachCell[5]],nc=D.wx[D.beachCell[0]],so=D.wx[D.beachCell[11]],tv=tide('sc',t),sn=sun(t),mo=moon(t),o=D.obs;
@@ -321,7 +327,7 @@ function mapStats(){const t=cur,town=D.cells[D.beachCell[5]],w=D.wx[D.beachCell[
  $('rank').innerHTML=R.map(({b,r})=>`<a href="#${b.id}"><span class="nm">${esc(b.name)}<small>${esc(range(r))} · ${esc(r.label)} · ${esc(r.wk)} wind</small></span><span class="bar"><i style="width:${Math.max(3,r.eff/mx*100)}%;background:${r.col}"></i></span></a>`).join('');
  $('pill').innerHTML=`Best <b style="background:${best.r.col}">${esc(best.b.name)}</b>${esc(range(best.r))}`;
  $('ttl').textContent=live?'Santa Cruz surf, right now':`Santa Cruz surf, ${dfmt(t,{weekday:'long',hour:'numeric'})}`;
- $('lede').textContent=`${(V(town.sh,t)*FT).toFixed(0)} ft ${cmp(NR(town.sd,t))} swell at ${V(town.sp,t).toFixed(0)} seconds, ${Math.round(V(w.ws,t))} mph ${cmp(NR(w.wdir,t))} wind off town${D.obs.gauge?`, water ${D.obs.gauge.f.toFixed(0)}°F at Monterey`:''}. Best bet: ${best.b.name}, ${range(best.r)}.`;
+ $('lede').textContent=`${(V(town.sh,t)*FT).toFixed(0)} ft ${cmp(NR(town.sd,t))} swell at ${V(town.sp,t).toFixed(0)} seconds, ${Math.round(V(w.ws,t))} mph ${cmp(NR(w.wdir,t))} wind off town${D.obs.buoy?`, water ${D.obs.buoy.f.toFixed(0)}°F at the bay buoy`:D.obs.gauge?`, water ${D.obs.gauge.f.toFixed(0)}°F at Monterey`:''}. Best bet: ${best.b.name}, ${range(best.r)}.`;
  const wd=NR(w.wdir,t);$('windbox').innerHTML=`${arrow(wd)}<span><b>${Math.round(V(w.ws,t))} mph</b><br>wind from ${cmp(wd)}</span>`;
 }
 $('nws').innerHTML=D.nws.map(z=>`<div><h3>${z.zone==='PZZ535'?'Monterey Bay':'Coastal waters, Pigeon Point to Point Pinos'}</h3><div class="sub" style="color:var(--mute)">Zone ${esc(z.zone)}, ${z.updated?`issued ${esc(z.updated.replace('T',' '))}`:'forecast unavailable right now, see <a href="https://forecast.weather.gov/shmrn.php?mz=pzz535">weather.gov</a>'}</div><dl>${z.periods.slice(0,2).map(([n,x])=>`<dt>${esc(n)}</dt><dd>${esc(x)}</dd>`).join('')}</dl><details><summary>Later periods</summary><dl>${z.periods.slice(2).map(([n,x])=>`<dt>${esc(n)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details></div>`).join('');
@@ -562,7 +568,7 @@ addEventListener('hashchange',route);
 setInterval(()=>{if(live)set(nowIdx(),true)},30000);
 setInterval(()=>{if(Date.now()-loadedAt>FRESH+6e4)$('fresh').hidden=false},30000);
 $('fresh').querySelector('button').addEventListener('click',()=>location.reload());
-$('src').innerHTML=`Forecast loaded ${esc(dayhr(ix(D.fetchedAt)))} Pacific. Swell, wind, air temperature and cloud: <a href="https://www.weather.gov/mtr/">National Weather Service</a> forecast grid.${D.borrowed.length?` No separate forecast was available for ${esc(D.borrowed.map(i=>BEACHES[i].name).join(', '))}, so the nearest break's is shown.`:''} Tides: NOAA stations <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9413745">9413745 Santa Cruz</a> and <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9413450">9413450 Monterey</a>. Water temperature: NOAA 9413450 Monterey. Coastline and landmarks: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Live cam: <a href="https://www.santacruzca.gov/Services/Public-and-Environmental-Safety/Surf-Cam-Tides-Weather">City of Santa Cruz surf cam page</a>.`;
+$('src').innerHTML=`Forecast loaded ${esc(dayhr(ix(D.fetchedAt)))} Pacific. Swell, wind, air temperature and cloud: <a href="https://www.weather.gov/mtr/">National Weather Service</a> forecast grid.${D.borrowed.length?` No separate forecast was available for ${esc(D.borrowed.map(i=>BEACHES[i].name).join(', '))}, so the nearest break's is shown.`:''} Tides: NOAA stations <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9413745">9413745 Santa Cruz</a> and <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9413450">9413450 Monterey</a>. Water temperature: NOAA buoy 46236 and gauge 9413450 Monterey. Coastline and landmarks: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Live cam: <a href="https://www.santacruzca.gov/Services/Public-and-Environmental-Safety/Surf-Cam-Tides-Weather">City of Santa Cruz surf cam page</a>.`;
 if(CONTACT){$('adv').hidden=false;$('adv').querySelector('a').href=`mailto:${CONTACT}?subject=${encodeURIComponent('Advertising on the Santa Cruz surf map')}`}
 if(ADS.client&&ADS.slot){const box=$('ad');box.hidden=false;box.querySelector('.wrap').insertAdjacentHTML('beforeend',`<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(ADS.slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`);const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ADS.client);document.head.append(s);(window.adsbygoogle=window.adsbygoogle||[]).push({})}
 function syncLook(){if(!B)return;const l=look();document.querySelectorAll('.stog button').forEach(b=>b.classList.toggle('on',b.dataset.look===l));$('cv').setAttribute('aria-label',`${l==='cam'?'Surf-cam style':'Poster style'} view of ${B.name}`)}
