@@ -257,7 +257,8 @@ const RL=['Flat','Poor','Fair','Good','Firing'],RC=['#8aa0ad','#6fb3d2','#f2c14e
 function rate(b,t){const c=b.c,w=b.w,sh=V(c.sh,t)*FT,sp=V(c.sp,t),sd=NR(c.sd,t),h2=(NR(c.h2,t)||0)*FT,p2=NR(c.p2,t)||0,d2=NR(c.d2,t);
  const f1=expo(b,sd),f2=d2==null?0:expo(b,d2),e1=sh*f1*pf(sp),e2=h2*f2*pf(p2),eff=Math.max(e1,e2)+Math.min(e1,e2)*.3;
  const ws=V(w.ws,t),wd=NR(w.wdir,t),rel=adiff(wd,b.off),wk=ws<4?'light':rel<=50?'offshore':rel>=130?'onshore':'cross-shore';
- let s=eff<1?0:eff<2.5?1:eff<4?2:eff<7?3:4;if(wk==='onshore')s-=ws>14?2:ws>8?1:0;else if(wk==='cross-shore'&&ws>14)s-=1;s=clamp(s,0,4);
+ let s=eff<1?0:eff<2.5?1:eff<4?2:eff<7?3:4;if(wk==='onshore')s-=ws>14?2:ws>8?1:0;else if(wk==='cross-shore'&&ws>14)s-=1;s=clamp(s,eff<1?0:1,4); // wind can spoil a wave, not flatten it: Flat is only for under 1 ft
+
  const tv=tide(b.tide,t);return{eff,s,label:RL[s],col:RC[s],lo:Math.max(0,Math.round(eff*.75)),hi:Math.max(1,Math.round(eff*1.15)),wk,ws,wd,sh,sp,sd,h2,p2,d2,f1,f2,tv,tideOk:tv.v>=b.tl[0]&&tv.v<=b.tl[1]}}
 const range=r=>!r.s?'Flat':r.lo>=r.hi?`${r.hi} ft`:`${r.lo}–${r.hi} ft`;
 
