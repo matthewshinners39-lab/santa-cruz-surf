@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the Santa Cruz surf map</title>
+<meta name="description" content="Where the surf map gets its data and how its ratings work.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef5f7,#06131f);--ink:light-dark(#0a2233,#e3eef3);--mute:light-dark(#4b6372,#94acb9)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+header{background:#0b3954;color:#eaf4f8;padding:20px}
+header a{color:#ffb19f;font-weight:600}
+header div,main{max-width:70ch;margin:0 auto}
+main{padding:12px 20px 60px}
+h1{margin:6px 0 0;font-size:34px;line-height:1.1}
+h2{margin:32px 0 6px;font-size:22px}
+p,li{overflow-wrap:anywhere}
+main a{color:inherit}
+</style>
+</head>
+<body>
+<header><div><a href="./">← Surf map</a><h1>About this site</h1></div></header>
+<main>
+<p>This site shows live conditions for twelve surf breaks in Santa Cruz County, from Waddell Creek to Sunset State Beach.</p>
+<h2>Safety</h2>
+<p><strong>Do not use this site to decide whether the water is safe.</strong> Forecasts can be wrong, and conditions change quickly. Check the beach yourself, follow posted warnings and ask a lifeguard. For official warnings, see <a href="https://www.weather.gov/mtr/">the National Weather Service Bay Area office</a>.</p>
+<h2>Where the numbers come from</h2>
+<ul>
+<li><strong>Swell, wind, air temperature and cloud:</strong> the National Weather Service forecast grid, using a square of open water about 2.5 km across near each break. Neighbouring breaks can share a square.</li>
+<li><strong>Tides:</strong> NOAA high and low tide predictions for Santa Cruz, and for Monterey at Manresa and Sunset. Heights in between are interpolated.</li>
+<li><strong>Water temperature:</strong> the latest reading from NOAA's gauge in Monterey harbor. That is across the bay, so the water at each break can differ.</li>
+<li><strong>Sunrise, sunset and moon:</strong> calculated on this page.</li>
+<li><strong>Coastline and landmarks:</strong> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
+</ul>
+<p>The swell forecast usually reaches about five days ahead. Swell heights are published in steps of about one foot, often six hours at a time, so the chart moves in steps too.</p>
+<h2>How break heights and ratings work</h2>
+<p>These are this site's own rough estimates, not official National Weather Service information.</p>
+<ol>
+<li>Each break has a setting for how much swell it picks up from each direction.</li>
+<li>The two forecast swells are reduced by that setting and adjusted for their period, because longer-period swell breaks bigger.</li>
+<li>The larger one counts in full and the smaller one adds 30%. That gives the estimated height and a starting rating.</li>
+<li>Onshore wind, or a strong cross-shore wind, lowers the rating.</li>
+</ol>
+<p>Tide does not change the rating. Each beach page shows whether the tide is in the range that usually suits it. The beach drawings are illustrations, not cameras.</p>
+<h2>Sponsors</h2>
+<p>Anything marked "Sponsored" or "Advertisement" is paid for. Sponsors never affect ratings, rankings or forecasts.</p>
+<h2>Independence</h2>
+<p>This site is not affiliated with or endorsed by NOAA, the National Weather Service or the City of Santa Cruz.</p>
+</main>
+</body>
+</html>
