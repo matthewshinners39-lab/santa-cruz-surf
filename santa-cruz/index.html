@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Cruz surf report: live map of 12 breaks</title>
+<meta name="description" content="Live surf conditions for 12 Santa Cruz breaks, from Waddell Creek to Sunset State Beach: estimated surf height, swell, wind and tide on one map, with a guide to each beach.">
+<link rel="canonical" href="https://santacruzsurfmap.pages.dev/santa-cruz/">
+<meta property="og:title" content="Santa Cruz surf report: live map of 12 breaks">
+<meta property="og:description" content="Live surf conditions for 12 Santa Cruz breaks, from Waddell Creek to Sunset State Beach: estimated surf height, swell, wind and tide on one map, with a guide to each beach.">
+<meta property="og:url" content="https://santacruzsurfmap.pages.dev/santa-cruz/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=52ab7ba2">
+</head>
+<body class="wait">
+<header><div class="wrap top">
+<div><h1>Santa Cruz surf report</h1><p id="lede">12 breaks from Waddell Creek to Sunset State Beach, on one live map.</p></div>
+<div class="pill live" id="pill"></div>
+</div></header>
+<div id="oor"></div>
+<div id="fresh" hidden>A newer forecast may be available. <button>Update</button></div>
+<div id="loading" style="padding:40px 20px;text-align:center;font-weight:600">Loading the latest swell, wind and tide…</div>
+<main>
+<div class="live">
+<div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 1000 662" role="img" aria-label="Map of the Santa Cruz coast with surf breaks"></svg>
+<div class="wind" id="windbox"></div>
+<div class="mtools"><button id="zAll" class="on">Whole coast</button><button id="zTown">Town</button></div>
+<div id="tip"></div></div>
+<div class="stats"><div class="wrap grid" id="rstats"></div></div>
+<section class="band"><div class="wrap">
+<h2>Best breaks this hour</h2>
+<p>Estimated surf height at each break, after allowing for how open it is to the swell direction. Colour is the rating; tap a row to open the beach.</p>
+<div class="rank" id="rank"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>National Weather Service marine forecast</h2>
+<div class="nws" id="nws"></div>
+</div></section>
+</div>
+
+<section class="band live"><div class="wrap">
+<h2 id="tlh">The days ahead: surf and tide</h2>
+<p>Drag the slider or tap the chart to move through the forecast; everything above follows. Hours are Pacific time.</p>
+<div class="ctl"><button id="now" class="on">Now</button><button id="bk">−1 h</button><button id="fw">+1 h</button><button id="play">Play</button><span id="when"></span></div>
+<div class="chart"><svg id="tl"></svg><input type="range" id="rng" min="0" max="191" step="1" value="0" aria-label="Forecast hour">
+<div class="key"><span><i style="background:#2f8fc4"></i><span id="kb">Best estimated surf (ft)</span></span><span><i style="background:var(--hot)"></i>Tide (ft above MLLW)</span><span><i style="background:var(--line)"></i>Night</span></div></div>
+</div></section>
+<section class="band" id="spons" hidden aria-label="Sponsors"><div class="wrap"></div></section>
+<section class="band"><div class="wrap"><h2>Guides to every break</h2><p>What each wave is like, when it works, who it suits and where to park.</p><div class="near"><a href="/santa-cruz/waddell-creek/"><b>Waddell Creek</b><span>Exposed north coast beach break, and one of the best-known windsurfing and kiting spots in the area.</span></a><a href="/santa-cruz/four-mile/"><b>Four Mile</b><span>Right-hand reef and point in a north coast cove, a half-mile walk from the highway.</span></a><a href="/santa-cruz/natural-bridges/"><b>Natural Bridges</b><span>Shallow reef break beside the sea arch at the west end of West Cliff Drive.</span></a><a href="/santa-cruz/mitchells-cove/"><b>Mitchell&#x27;s Cove</b><span>Low-tide right over reef below West Cliff Drive, best on a winter swell.</span></a><a href="/santa-cruz/steamer-lane/"><b>Steamer Lane</b><span>Santa Cruz&#x27;s most famous wave: four take-off zones below the lighthouse, with a crowd to match.</span></a><a href="/santa-cruz/cowells/"><b>Cowell&#x27;s</b><span>Slow, gentle rights beside the wharf: the classic place to learn to surf in Santa Cruz.</span></a><a href="/santa-cruz/26th-ave/"><b>26th Ave</b><span>Shifting peaks over sand and reef, with a more relaxed feel than Pleasure Point next door.</span></a><a href="/santa-cruz/pleasure-point/"><b>Pleasure Point</b><span>The heart of the east side: a string of long rights over reef, from Sewer Peak down to 38th Avenue.</span></a><a href="/santa-cruz/the-hook/"><b>The Hook</b><span>Fast reef rights at the end of 41st Avenue, with a tight, territorial line-up.</span></a><a href="/santa-cruz/capitola/"><b>Capitola</b><span>Sheltered waves by the jetty at Capitola Village, usually waiting on a south swell.</span></a><a href="/santa-cruz/manresa/"><b>Manresa</b><span>Open beach break under the bluffs in the south county, with room to spread out.</span></a><a href="/santa-cruz/sunset/"><b>Sunset State Beach</b><span>Long, quiet and fully exposed beach break backed by dunes, near Watsonville.</span></a></div></div></section>
+<section class="band" id="ad" hidden aria-label="Advertisement"><div class="wrap"><small class="adl">Advertisement</small></div></section>
+</main>
+<footer><div class="wrap">
+<p id="src"></p>
+<p>Break heights and ratings are this site's own rough estimates, worked out from the forecast swell, each break's exposure, the swell period and the wind. They are not official National Weather Service information, and this site is not affiliated with or endorsed by NOAA or the National Weather Service. Tide between published highs and lows is interpolated. The scenes are illustrations, not cameras.</p>
+<p><strong>Do not use this site to decide whether the water is safe.</strong> Check the beach, posted warnings and lifeguards.</p>
+<p><a href="/about.html">About and how ratings work</a> · <a href="/privacy.html">Privacy</a><span id="adv" hidden> · <a href="#">Advertise here</a></span></p>
+</div></footer>
+<noscript><style>#loading{display:none}</style></noscript>
+<script>window.PAGE={"beach":""};window.SITE={"sponsors":[],"contact":"","ads":{"client":"","slot":""}};</script>
+<script src="/assets/santa-cruz.js?v=3fbf90b8"></script>
+<script src="/assets/santa-cruz-map.js?v=4de157e9"></script>
+<script src="/assets/engine.js?v=2dba08c0"></script>
+</body>
+</html>

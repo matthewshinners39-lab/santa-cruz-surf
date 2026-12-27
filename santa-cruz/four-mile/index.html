@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Mile surf report and guide, Santa Cruz</title>
+<meta name="description" content="Live surf, swell, wind and tide for Four Mile. Right-hand reef and point in a north coast cove, a half-mile walk from the highway.">
+<link rel="canonical" href="https://santacruzsurfmap.pages.dev/santa-cruz/four-mile/">
+<meta property="og:title" content="Four Mile surf report and guide, Santa Cruz">
+<meta property="og:description" content="Live surf, swell, wind and tide for Four Mile. Right-hand reef and point in a north coast cove, a half-mile walk from the highway.">
+<meta property="og:url" content="https://santacruzsurfmap.pages.dev/santa-cruz/four-mile/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=52ab7ba2">
+</head>
+<body class="wait">
+<header><div class="wrap top">
+<div><a id="back" href="/santa-cruz/">← All Santa Cruz breaks</a><h1>Four Mile surf report</h1><p id="lede">Right-hand reef and point in a north coast cove, a half-mile walk from the highway.</p></div>
+<div class="pill live" id="pill"></div>
+</div></header>
+<div id="oor"></div>
+<div id="fresh" hidden>A newer forecast may be available. <button>Update</button></div>
+<div id="loading" style="padding:40px 20px;text-align:center;font-weight:600">Loading the latest swell, wind and tide…</div>
+<main>
+<div class="live">
+<div class="scene" id="scene"><canvas id="cv" role="img" aria-label="Illustrated view of Four Mile"></canvas><div class="stamp" id="stamp"></div><div class="stog" role="group" aria-label="Scene style"><button data-look="poster">Poster</button><button data-look="cam">Cam</button></div></div>
+<div class="stats"><div class="wrap grid" id="bstats"></div></div>
+<section class="band"><div class="wrap"><h2>The break from the side</h2><p id="xsp">Offshore on the left, shore on the right. Heights are to scale; distance is squeezed to fit. Waves start to break where the water is about 1.3 times as deep as they are tall.</p><canvas id="xs" role="img" aria-label="Cross-section of the break showing seabed, tide and waves"></canvas></div></section>
+</div>
+
+<section class="band live"><div class="wrap">
+<h2 id="tlh">The days ahead: surf and tide</h2>
+<p>Drag the slider or tap the chart to move through the forecast; everything above follows. Hours are Pacific time.</p>
+<div class="ctl"><button id="now" class="on">Now</button><button id="bk">−1 h</button><button id="fw">+1 h</button><button id="play">Play</button><span id="when"></span></div>
+<div class="chart"><svg id="tl"></svg><input type="range" id="rng" min="0" max="191" step="1" value="0" aria-label="Forecast hour">
+<div class="key"><span><i style="background:#2f8fc4"></i><span id="kb">Best estimated surf (ft)</span></span><span><i style="background:var(--hot)"></i>Tide (ft above MLLW)</span><span><i style="background:var(--line)"></i>Night</span></div></div>
+</div></section>
+<section class="band" id="spons" hidden aria-label="Sponsors"><div class="wrap"></div></section>
+<section class="band"><div class="wrap"><h2>Four Mile surf guide</h2><dl class="glance"><div><dt>Wave</dt><dd>Reef and point, rights</dd></div><div><dt>Who it suits</dt><dd>Intermediate and up</dd></div><div><dt>Most open to swell from</dt><dd>South-southwest to northwest</dd></div><div><dt>Usually best tide</dt><dd>About 2 to 5 ft</dd></div><div><dt>Offshore wind</dt><dd>From the northeast</dd></div><div><dt>Parking</dt><dd>Free dirt lot beside Highway 1, then a half-mile walk</dd></div></dl><div class="prose"><h3>The wave</h3>
+<p>Four Mile is a right that breaks over reef on one side of a southwest-facing cove, about four miles north of town. There are two parts to it: an outside peak, and an inside bowl that can stand up quickly and barrel. The best rides link the two, which usually takes a swell with some period behind it. Short wind swell tends to break only on the inside.</p>
+<h3>When it works</h3>
+<p>It is one of the more dependable waves in the county, because the cove lets in swell from a wide range of directions. Middle to high tide is usually best, and the extremes at either end are worth avoiding. A northwest wind blows across and slightly off the wave here, so Four Mile can stay clean when more exposed beaches are blown out.</p>
+<h3>The line-up</h3>
+<p>There is a regular crew, plus students and visitors at weekends, all sharing a small take-off area. Wait on the shoulder until you see how the turns are going, and don't paddle straight to the inside of the peak.</p>
+<h3>Hazards</h3>
+<ul><li>Reef under the main peak, shallower on the inside bowl.</li><li>Rip currents when the swell is up.</li><li>Theft from parked cars is a long-running problem. Leave nothing in view, and nothing you would miss.</li></ul>
+<h3>Getting there</h3>
+<p>Park in the dirt lot on the ocean side of Highway 1 and follow the path down past the fields. It takes about ten to fifteen minutes with a board. The beach is part of Wilder Ranch State Park, which does not allow dogs.</p><p class="srcs">Checked against: <a href="https://hilltromper.com/node/331">Hilltromper</a>, <a href="https://www.surf-forecast.com/breaks/Four-Mile-Beach-and-Point">Surf-Forecast</a>, <a href="https://www.parks.ca.gov/?page_id=549">Wilder Ranch State Park</a>. Rules, fees and parking change, so follow the signs at the beach.</p></div></div></section>
+<section class="band"><div class="wrap"><h2>Nearby breaks</h2><div class="near"><a href="/santa-cruz/waddell-creek/"><b>Waddell Creek</b><span>Exposed north coast beach break, and one of the best-known windsurfing and kiting spots in the area.</span></a><a href="/santa-cruz/natural-bridges/"><b>Natural Bridges</b><span>Shallow reef break beside the sea arch at the west end of West Cliff Drive.</span></a><a href="/santa-cruz/mitchells-cove/"><b>Mitchell&#x27;s Cove</b><span>Low-tide right over reef below West Cliff Drive, best on a winter swell.</span></a></div></div></section>
+<section class="band" id="ad" hidden aria-label="Advertisement"><div class="wrap"><small class="adl">Advertisement</small></div></section>
+</main>
+<footer><div class="wrap">
+<p id="src"></p>
+<p>Break heights and ratings are this site's own rough estimates, worked out from the forecast swell, each break's exposure, the swell period and the wind. They are not official National Weather Service information, and this site is not affiliated with or endorsed by NOAA or the National Weather Service. Tide between published highs and lows is interpolated. The scenes are illustrations, not cameras.</p>
+<p><strong>Do not use this site to decide whether the water is safe.</strong> Check the beach, posted warnings and lifeguards.</p>
+<p><a href="/about.html">About and how ratings work</a> · <a href="/privacy.html">Privacy</a><span id="adv" hidden> · <a href="#">Advertise here</a></span></p>
+</div></footer>
+<noscript><style>#loading{display:none}</style></noscript>
+<script>window.PAGE={"beach":"four-mile"};window.SITE={"sponsors":[],"contact":"","ads":{"client":"","slot":""}};</script>
+<script src="/assets/santa-cruz.js?v=3fbf90b8"></script>
+<script src="/assets/engine.js?v=2dba08c0"></script>
+</body>
+</html>

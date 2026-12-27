@@ -1,34 +1,41 @@
-# Santa Cruz surf, live
+# Santa Cruz surf map
 
-A map of twelve Santa Cruz surf breaks with live swell, wind and tide. It is a plain static site: `index.html`, `about.html` and `privacy.html`. It is hosted on Cloudflare Pages (project `santacruzsurfmap`), which publishes every push to `main`. Any static host can serve it, but the buoy reading needs Cloudflare; without it the page shows the Monterey gauge only.
+Live swell, wind and tide for twelve Santa Cruz surf breaks: one town map, and a page with a guide for each beach. It is a static site hosted on Cloudflare Pages (project `santacruzsurfmap`), which publishes every push to `main`.
+
+## Folders
+| Path | What it is |
+|---|---|
+| `build/site.json` | Site address, contact email, sponsors and ads |
+| `build/towns/santa-cruz/town.json` | The breaks, their ratings settings, and the town's tide, buoy and forecast stations |
+| `build/towns/santa-cruz/guides/*.md` | The text of each beach guide. Edit these to change the wording |
+| `build/engine.js`, `style.css`, `*.html` | Code and layout shared by every town |
+| `build/pages/` | About, privacy and "not found" pages |
+| `site/` | The finished site. Made by the build, so don't edit it by hand |
+
+## Build and preview
+```bash
+cd ~/Downloads/santa-cruz-surf/build && python3 -I build.py
+```
+```bash
+cd ~/Downloads/santa-cruz-surf/build && python3 -I serve.py
+```
+The preview is at http://localhost:8123. The `build/` folder is kept on the owner's computer; the GitHub repo holds only the finished site. To publish, copy the contents of `site/` into the GitHub repo and push.
+
+## Changing the address
+Set `base` in `build/site.json` and rebuild. That updates the canonical links and the sitemap.
+
+## Adding a town
+1. Add `build/towns/<town>/` with `town.json`, `geo.json` and one guide per beach, following `santa-cruz`.
+2. Give each break an NWS grid cell of open water. A cell on land reports no surf.
+3. Set the town's tide stations, buoy, marine zones and time zone. `functions/api/buoy.js` serves one buoy, so another town needs that extended.
+4. Rebuild. The town appears at `/<town>/`. The front page shows the town named in `home_town`.
+
+## Sponsors and ads (`build/site.json`)
+- `sponsors`: `{"name": "", "url": "https://…", "text": "", "where": ["map", "cowells"]}`. Always labelled "Sponsored".
+- `contact`: public email for the "Advertise here" link. Blank hides the link.
+- `ads`: AdSense client and slot ids. Blank keeps ads off. Before switching ads on, update the privacy page and add `ads.txt`.
 
 ## Data
-Each time the page opens, the visitor's browser downloads the latest data directly. No account or API key is needed. All live data is US government data, which may be used commercially.
-
-| Data | Source |
-|---|---|
-| Swell, wind, air temperature, cloud, weather | National Weather Service grid (`api.weather.gov/gridpoints/MTR/…`), one open-water cell per break |
-| High and low tides | NOAA CO-OPS stations 9413745 (Santa Cruz) and 9413450 (Monterey) |
-| Measured water temperature | NDBC buoy 46236 through `functions/api/buoy.js`, and NOAA CO-OPS 9413450, Monterey harbor |
-| Marine forecast text | National Weather Service zones PZZ535 and PZZ565 |
-
-- **Range:** the timeline ends where the swell forecast ends, usually about five days ahead. Swell comes in steps of about 1 ft and 6 hours.
-- **Caching:** results are kept in the browser for 30 minutes. After that an open page offers an Update button; it never reloads by itself.
-- **Missing feeds:** if one break's grid cell fails, the nearest break's forecast is used and the footer says so. If most cells or the Santa Cruz tides fail, the page shows a "Try again" message. Water temperature and the marine text are optional.
-- **NWS rules:** don't present the site's own ratings as official, and don't imply NOAA/NWS endorsement.
-
-## Sponsors and ads
-Edit the settings at the top of the script in `build/template.html`, then rebuild.
-
-- `SPONSORS`: one entry per sponsor. `where` is a list of `'map'` and/or beach ids such as `'cowells'`. Cards are always labelled "Sponsored".
-- `CONTACT`: public email for the "Advertise here" link. Blank hides the link.
-- `ADS`: AdSense client and slot ids. Blank keeps ads off. Before switching ads on, update `privacy.html` and add `ads.txt`.
-
-## Rebuilding
-```bash
-cd ~/Downloads/santa-cruz-surf/build && python3 -I live.py template.html geo.json ../index.html
-```
-
-`geo.py` rebuilds `geo.json` from the saved OpenStreetMap downloads (`chains.json`, `osm.json`, `osm2.json`). It writes the new file one folder up, so move it back into `build/` afterwards.
+All live data is US government data, fetched by the visitor's browser: the National Weather Service grid and marine forecasts, NOAA tides and water temperature, and NDBC buoy 46236 through `functions/api/buoy.js`. Results are kept in the browser for 30 minutes. A beach page downloads only its own forecast. If a feed fails, the nearest break or tide station is used and the footer says so; if there is no swell or tide data, the page shows "Try again" and the guide still works. Don't present the site's ratings as official or imply NOAA/NWS endorsement.
 
 Coastline and landmarks © OpenStreetMap contributors.

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural Bridges surf report and guide, Santa Cruz</title>
+<meta name="description" content="Live surf, swell, wind and tide for Natural Bridges. Shallow reef break beside the sea arch at the west end of West Cliff Drive.">
+<link rel="canonical" href="https://santacruzsurfmap.pages.dev/santa-cruz/natural-bridges/">
+<meta property="og:title" content="Natural Bridges surf report and guide, Santa Cruz">
+<meta property="og:description" content="Live surf, swell, wind and tide for Natural Bridges. Shallow reef break beside the sea arch at the west end of West Cliff Drive.">
+<meta property="og:url" content="https://santacruzsurfmap.pages.dev/santa-cruz/natural-bridges/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=52ab7ba2">
+</head>
+<body class="wait">
+<header><div class="wrap top">
+<div><a id="back" href="/santa-cruz/">← All Santa Cruz breaks</a><h1>Natural Bridges surf report</h1><p id="lede">Shallow reef break beside the sea arch at the west end of West Cliff Drive.</p></div>
+<div class="pill live" id="pill"></div>
+</div></header>
+<div id="oor"></div>
+<div id="fresh" hidden>A newer forecast may be available. <button>Update</button></div>
+<div id="loading" style="padding:40px 20px;text-align:center;font-weight:600">Loading the latest swell, wind and tide…</div>
+<main>
+<div class="live">
+<div class="scene" id="scene"><canvas id="cv" role="img" aria-label="Illustrated view of Natural Bridges"></canvas><div class="stamp" id="stamp"></div><div class="stog" role="group" aria-label="Scene style"><button data-look="poster">Poster</button><button data-look="cam">Cam</button></div></div>
+<div class="stats"><div class="wrap grid" id="bstats"></div></div>
+<section class="band"><div class="wrap"><h2>The break from the side</h2><p id="xsp">Offshore on the left, shore on the right. Heights are to scale; distance is squeezed to fit. Waves start to break where the water is about 1.3 times as deep as they are tall.</p><canvas id="xs" role="img" aria-label="Cross-section of the break showing seabed, tide and waves"></canvas></div></section>
+</div>
+
+<section class="band live"><div class="wrap">
+<h2 id="tlh">The days ahead: surf and tide</h2>
+<p>Drag the slider or tap the chart to move through the forecast; everything above follows. Hours are Pacific time.</p>
+<div class="ctl"><button id="now" class="on">Now</button><button id="bk">−1 h</button><button id="fw">+1 h</button><button id="play">Play</button><span id="when"></span></div>
+<div class="chart"><svg id="tl"></svg><input type="range" id="rng" min="0" max="191" step="1" value="0" aria-label="Forecast hour">
+<div class="key"><span><i style="background:#2f8fc4"></i><span id="kb">Best estimated surf (ft)</span></span><span><i style="background:var(--hot)"></i>Tide (ft above MLLW)</span><span><i style="background:var(--line)"></i>Night</span></div></div>
+</div></section>
+<section class="band" id="spons" hidden aria-label="Sponsors"><div class="wrap"></div></section>
+<section class="band"><div class="wrap"><h2>Natural Bridges surf guide</h2><dl class="glance"><div><dt>Wave</dt><dd>Reef and beach</dd></div><div><dt>Who it suits</dt><dd>Experienced surfers</dd></div><div><dt>Most open to swell from</dt><dd>South to west-northwest</dd></div><div><dt>Usually best tide</dt><dd>About 0 to 3 ft</dd></div><div><dt>Offshore wind</dt><dd>From the north-northeast</dd></div><div><dt>Parking</dt><dd>State park lot ($10 day use) or nearby streets</dd></div></dl><div class="prose"><h3>The wave</h3>
+<p>The surf at Natural Bridges breaks over a shallow, rocky reef next to the last standing sea arch. It is quicker and hollower than the gentle beach suggests, and the rocks are close on the inside. The sandy cove is popular with families; the reef is a different matter.</p>
+<h3>When it works</h3>
+<p>It needs some size. Look for a solid northwest, west or southwest swell, a tide on the lower side, and wind from the north or northeast. Winter is the most likely season. On small days there is often little to ride, but it is a beautiful place to look at the swell before you drive down West Cliff.</p>
+<h3>Who it suits</h3>
+<p>Local guides steer beginners and most intermediates elsewhere, and so do we. If you can't confidently make a steep take-off over reef, go to <a href="/santa-cruz/cowells/">Cowell's</a> instead.</p>
+<h3>Hazards</h3>
+<ul><li>Sharp, shallow reef, and waves that break close to the rocks.</li><li>Rip currents. The park says a lifeguard is often not on duty.</li><li>Large waves that arrive without warning on the rocks and tide pools.</li></ul>
+<h3>Getting there</h3>
+<p>The park is open from 8 am to sunset, and dogs are not allowed. The tide pools are protected, so leave everything where you find it. From mid-October to mid-February, monarch butterflies gather in the eucalyptus grove, a short walk from the lot.</p><p class="srcs">Checked against: <a href="https://www.parks.ca.gov/?page_id=541">California State Parks</a>, <a href="https://surfnerd.com/surf-forecast/natural-bridges-state-beach">Surfnerd</a>, <a href="https://www.surf-forecast.com/breaks/Natural-Bridges-State-Beach">Surf-Forecast</a>. Rules, fees and parking change, so follow the signs at the beach.</p></div></div></section>
+<section class="band"><div class="wrap"><h2>Nearby breaks</h2><div class="near"><a href="/santa-cruz/four-mile/"><b>Four Mile</b><span>Right-hand reef and point in a north coast cove, a half-mile walk from the highway.</span></a><a href="/santa-cruz/mitchells-cove/"><b>Mitchell&#x27;s Cove</b><span>Low-tide right over reef below West Cliff Drive, best on a winter swell.</span></a><a href="/santa-cruz/waddell-creek/"><b>Waddell Creek</b><span>Exposed north coast beach break, and one of the best-known windsurfing and kiting spots in the area.</span></a></div></div></section>
+<section class="band" id="ad" hidden aria-label="Advertisement"><div class="wrap"><small class="adl">Advertisement</small></div></section>
+</main>
+<footer><div class="wrap">
+<p id="src"></p>
+<p>Break heights and ratings are this site's own rough estimates, worked out from the forecast swell, each break's exposure, the swell period and the wind. They are not official National Weather Service information, and this site is not affiliated with or endorsed by NOAA or the National Weather Service. Tide between published highs and lows is interpolated. The scenes are illustrations, not cameras.</p>
+<p><strong>Do not use this site to decide whether the water is safe.</strong> Check the beach, posted warnings and lifeguards.</p>
+<p><a href="/about.html">About and how ratings work</a> · <a href="/privacy.html">Privacy</a><span id="adv" hidden> · <a href="#">Advertise here</a></span></p>
+</div></footer>
+<noscript><style>#loading{display:none}</style></noscript>
+<script>window.PAGE={"beach":"natural-bridges"};window.SITE={"sponsors":[],"contact":"","ads":{"client":"","slot":""}};</script>
+<script src="/assets/santa-cruz.js?v=3fbf90b8"></script>
+<script src="/assets/engine.js?v=2dba08c0"></script>
+</body>
+</html>
