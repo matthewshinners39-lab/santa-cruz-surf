@@ -19,10 +19,16 @@ cd ~/Downloads/santa-cruz-surf/build && python3 -I build.py
 ```bash
 cd ~/Downloads/santa-cruz-surf/build && python3 -I serve.py
 ```
-The preview is at http://localhost:8123. The `build/` folder is kept on the owner's computer; the GitHub repo holds only the finished site. To publish, copy the contents of `site/` into the GitHub repo and push.
+The preview is at http://localhost:8123. The `build/` folder is kept on the owner's computer; the GitHub repo holds only the finished site. To publish, copy the contents of `realistic/site/` into the GitHub repo and push.
+
+## The 3D version (this is the one that is published)
+```bash
+cd ~/Downloads/santa-cruz-surf/realistic && python3 -I make.py
+```
+Run it after `build.py`. It adds the aerial photos, heights and 3D views to the built site and writes the result to `realistic/site/`. Camera positions are in `realistic/shots.json`. To preview, run `python3 -I serve.py` in the same folder and open http://localhost:8124.
 
 ## Changing the address
-Set `base` in `build/site.json` and rebuild. That updates the canonical links and the sitemap.
+Set `base` in `build/site.json`, then run `build.py` and `realistic/make.py`. That updates the canonical links and the sitemap.
 
 ## Adding a town
 1. Add `build/towns/<town>/` with `town.json`, `geo.json` and one guide per beach, following `santa-cruz`.

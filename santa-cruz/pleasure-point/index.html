@@ -12,22 +12,31 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=52ab7ba2">
-</head>
-<body class="wait">
-<header><div class="wrap top">
-<div><a id="back" href="/santa-cruz/">← All Santa Cruz breaks</a><h1>Pleasure Point surf report</h1><p id="lede">The heart of the east side: a string of long rights over reef, from Sewer Peak down to 38th Avenue.</p></div>
-<div class="pill live" id="pill"></div>
-</div></header>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=2c1e33f8">
+<link rel="stylesheet" href="/assets/real.css?v=b2e802c8">
+<link rel="modulepreload" href="/assets/three.js?v=b2e802c8"><link rel="modulepreload" href="/assets/ocean.js?v=b2e802c8"><link rel="modulepreload" href="/assets/trees.js?v=b2e802c8"></head>
+<body class="wait onbeach">
+<header class="hero"><script>try{const a=JSON.parse(sessionStorage.getItem('arrive'));if(a&&Date.now()-a.at<15000&&location.pathname.includes('/'+a.id+'/')){const s=document.currentScript.parentElement.style;s.background='#000 url('+a.img+') center/cover';window.CAME=1}}catch(e){}</script><div class="poster" style="--wide:url(/assets/real/poster-pleasure-point.webp?v=42247775);--tall:url(/assets/real/poster-pleasure-point-tall.webp?v=42247775)"></div><script>{const d=document.currentScript.previousSibling,h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/Los_Angeles'}).format();if(window.CAME||/drone|above/.test(location.hash))d.remove();else if(h<7||h>17)d.classList.add('dark')}</script><canvas id="gl" aria-hidden="true"></canvas><div class="veil"></div><div class="wrap"><a id="back" href="/santa-cruz/">Back to the Santa Cruz map</a><div class="titles"><h1><small>Surf report and guide for</small> Pleasure Point</h1>
+<p id="cast" class="live"></p></div></div></header>
+<section class="now"><div class="wrap"><div class="nowrow"><p id="lede">The heart of the east side: a string of long rights over reef, from Sewer Peak down to 38th Avenue.</p><div class="verdict live" id="pill"></div></div>
+<div class="scrub live"><label for="hr" id="hrl">Right now</label><input type="range" id="hr" min="0" max="191" step="1"><button id="hrnow" hidden>Back to now</button></div></div></section>
 <div id="oor"></div>
 <div id="fresh" hidden>A newer forecast may be available. <button>Update</button></div>
 <div id="loading" style="padding:40px 20px;text-align:center;font-weight:600">Loading the latest swell, wind and tide…</div>
 <main>
 <div class="live">
-<div class="scene" id="scene"><canvas id="cv" role="img" aria-label="Illustrated view of Pleasure Point"></canvas><div class="stamp" id="stamp"></div><div class="stog" role="group" aria-label="Scene style"><button data-look="poster">Poster</button><button data-look="cam">Cam</button></div></div>
-<div class="stats"><div class="wrap grid" id="bstats"></div></div>
-<section class="band"><div class="wrap"><h2>The break from the side</h2><p id="xsp">Offshore on the left, shore on the right. Heights are to scale; distance is squeezed to fit. Waves start to break where the water is about 1.3 times as deep as they are tall.</p><canvas id="xs" role="img" aria-label="Cross-section of the break showing seabed, tide and waves"></canvas></div></section>
+<div class="scene" id="scene" hidden><canvas id="cv" role="img" aria-label="Illustrated view of Pleasure Point"></canvas><div class="stamp" id="stamp"></div><div class="stog" role="group" aria-label="Scene style"><button data-look="poster">Poster</button><button data-look="cam">Cam</button></div></div>
+<section class="plate"><div class="wrap">
+<h2>What's reaching the break</h2>
+<div class="inst">
+<svg id="rose" viewBox="0 0 400 400" role="img"></svg>
+<svg id="staff" viewBox="0 0 170 400" role="img"></svg>
+<dl class="forces" id="forces"></dl>
+</div>
+<p class="legend"><span><i class="k1"></i>Swell this break picks up; longer means more</span><span><i class="k2"></i>Wind from this side is offshore</span><span><i class="k3"></i>Usual best tide</span><span><i class="k4"></i>Land</span></p>
+<dl class="also" id="also"></dl>
+</div></section>
 </div>
 
 <section class="band live"><div class="wrap">
@@ -38,29 +47,44 @@
 <div class="key"><span><i style="background:#2f8fc4"></i><span id="kb">Best estimated surf (ft)</span></span><span><i style="background:var(--hot)"></i>Tide (ft above MLLW)</span><span><i style="background:var(--line)"></i>Night</span></div></div>
 </div></section>
 <section class="band" id="spons" hidden aria-label="Sponsors"><div class="wrap"></div></section>
-<section class="band"><div class="wrap"><h2>Pleasure Point surf guide</h2><dl class="glance"><div><dt>Wave</dt><dd>Reef, long rights</dd></div><div><dt>Who it suits</dt><dd>Beginners at 38th Avenue; experienced surfers at the main peaks</dd></div><div><dt>Most open to swell from</dt><dd>South to west-southwest</dd></div><div><dt>Usually best tide</dt><dd>About 0 to 3.5 ft</dd></div><div><dt>Offshore wind</dt><dd>From the north-northeast</dd></div><div><dt>Parking</dt><dd>Neighborhood streets, plus a small lot at 41st Avenue</dd></div></dl><div class="prose"><h3>The wave</h3>
+<section class="band guide"><div class="wrap">
+<h2>Surfing Pleasure Point</h2>
+<div class="cols">
+<aside><dl><div><dt>Who it suits</dt><dd>Beginners at 38th Avenue; experienced surfers at the main peaks</dd></div><div><dt>Parking</dt><dd>Neighborhood streets, plus a small lot at 41st Avenue</dd></div><div><dt>The wave</dt><dd>Reef, long rights</dd></div><div><dt>Swell it likes</dt><dd>South to west-southwest</dd></div><div><dt>Usual best tide</dt><dd>0 to 3.5 ft</dd></div><div><dt>Offshore wind</dt><dd>From the north-northeast</dd></div></dl></aside>
+<div class="prose"><h3>The wave</h3>
 <p>Pleasure Point is a set of rights that break one after another over separate patches of reef. From the point eastward:</p>
 <ul><li><strong>Sewer Peak</strong> is the steepest and fastest, and mostly a shortboard wave.</li><li><strong>First Peak</strong> is the main take-off for long, tapering walls.</li><li><strong>Second Peak</strong> is First Peak's smaller neighbor, a little further in.</li><li><strong>38th Avenue</strong>, also called Jack's after the wetsuit pioneer Jack O'Neill, is slow and mellow, and a favorite with longboarders and learners.</li></ul>
 <h3>When it works</h3>
 <p>It breaks in some form all year. South and southwest swells from late spring to early fall come straight in. Winter west swells wrap around the point and lose some size on the way. Low to middle tide is usually best. The coast faces south here, so the common north and northwest winds blow off the land and leave the waves smooth when other places are ruined.</p>
 <h3>The line-up</h3>
 <p>Expect company, whatever the day. Pick the peak that matches your ability instead of the one with the best-looking wave. If you're learning, start at 38th Avenue and stay out of the way of riders coming down from the peaks above. Paddle around the breaking waves, not through the middle of them.</p>
-<h3>Hazards</h3>
-<ul><li>Crowds, and the collisions that come with them.</li><li>Shallow reef and rocks near the cliff, especially at low tide.</li><li>Thick kelp in some seasons, which can catch a fin.</li><li>At high tide there is very little beach, so plan how you'll get out.</li></ul>
+<div class="hazards"><h3>Hazards</h3><ul><li>Crowds, and the collisions that come with them.</li><li>Shallow reef and rocks near the cliff, especially at low tide.</li><li>Thick kelp in some seasons, which can catch a fin.</li><li>At high tide there is very little beach, so plan how you'll get out.</li></ul></div>
 <h3>Getting there</h3>
-<p>Stairs lead down from the path along East Cliff Drive, which is also the best place to check all four peaks before you choose. Parking is mostly on neighborhood streets. Be considerate of driveways, and read the signs for summer permit rules.</p><p class="srcs">Checked against: <a href="https://hilltromper.com/node/594">Hilltromper</a>, <a href="https://travelersurfclub.com/blogs/blog/the-traveler-guide-to-riding-waves-part-3-2-surfing-santa-cruz-ca-pleasure-point">Traveler Surf Club</a>, <a href="https://www.surf-forecast.com/breaks/Pleasure-Point-First-Peak">Surf-Forecast</a>. Rules, fees and parking change, so follow the signs at the beach.</p></div></div></section>
-<section class="band"><div class="wrap"><h2>Nearby breaks</h2><div class="near"><a href="/santa-cruz/26th-ave/"><b>26th Ave</b><span>Shifting peaks over sand and reef, with a more relaxed feel than Pleasure Point next door.</span></a><a href="/santa-cruz/the-hook/"><b>The Hook</b><span>Fast reef rights at the end of 41st Avenue, with a tight, territorial line-up.</span></a><a href="/santa-cruz/cowells/"><b>Cowell&#x27;s</b><span>Slow, gentle rights beside the wharf: the classic place to learn to surf in Santa Cruz.</span></a></div></div></section>
+<p>Stairs lead down from the path along East Cliff Drive, which is also the best place to check all four peaks before you choose. Parking is mostly on neighborhood streets. Be considerate of driveways, and read the signs for summer permit rules.</p><p class="srcs">Checked against <a href="https://hilltromper.com/node/594">Hilltromper</a>, <a href="https://travelersurfclub.com/blogs/blog/the-traveler-guide-to-riding-waves-part-3-2-surfing-santa-cruz-ca-pleasure-point">Traveler Surf Club</a>, <a href="https://www.surf-forecast.com/breaks/Pleasure-Point-First-Peak">Surf-Forecast</a>. Rules, fees and parking change, so follow the signs at the beach.</p></div>
+</div>
+<figure class="live side"><h3>The break from the side</h3><canvas id="xs" role="img" aria-label="Cross-section of the break showing seabed, tide and waves"></canvas><figcaption id="xsp">Offshore is on the left and the shore on the right. Heights are to scale; distance is squeezed to fit. Waves start to break where the water is about 1.3 times as deep as they are tall.</figcaption></figure>
+</div></section>
+<section class="band coast"><div class="wrap">
+<h2>Along the coast</h2>
+<div class="next"><a href="/santa-cruz/26th-ave/"><small>Up the coast</small><b>26th Ave</b><span>Shifting peaks over sand and reef, with a more relaxed feel than Pleasure Point next door.</span></a><a href="/santa-cruz/the-hook/"><small>Down the coast</small><b>The Hook</b><span>Fast reef rights at the end of 41st Avenue, with a tight, territorial line-up.</span></a></div>
+<ol class="stops"><li><a href="/santa-cruz/waddell-creek/">Waddell Creek</a></li><li><a href="/santa-cruz/four-mile/">Four Mile</a></li><li><a href="/santa-cruz/natural-bridges/">Natural Bridges</a></li><li><a href="/santa-cruz/mitchells-cove/">Mitchell&#x27;s Cove</a></li><li><a href="/santa-cruz/steamer-lane/">Steamer Lane</a></li><li><a href="/santa-cruz/cowells/">Cowell&#x27;s</a></li><li><a href="/santa-cruz/26th-ave/">26th Ave</a></li><li class="here" aria-current="page"><span>Pleasure Point</span></li><li><a href="/santa-cruz/the-hook/">The Hook</a></li><li><a href="/santa-cruz/capitola/">Capitola</a></li><li><a href="/santa-cruz/manresa/">Manresa</a></li><li><a href="/santa-cruz/sunset/">Sunset State Beach</a></li></ol>
+</div></section>
+
 <section class="band" id="ad" hidden aria-label="Advertisement"><div class="wrap"><small class="adl">Advertisement</small></div></section>
 </main>
 <footer><div class="wrap">
 <p id="src"></p>
-<p>Break heights and ratings are this site's own rough estimates, worked out from the forecast swell, each break's exposure, the swell period and the wind. They are not official National Weather Service information, and this site is not affiliated with or endorsed by NOAA or the National Weather Service. Tide between published highs and lows is interpolated. The scenes are illustrations, not cameras.</p>
+<p>Aerial photos: USGS and USDA. Land heights: USGS, Santa Cruz County laser survey, 2020. Seafloor: NOAA.</p>
+<p>Break heights and ratings are this site's own rough estimates, worked out from the forecast swell, each break's exposure, the swell period and the wind. They are not official National Weather Service information, and this site is not affiliated with or endorsed by NOAA or the National Weather Service. Tide between published highs and lows is interpolated. The beach views are built from aerial photos and a laser survey of the coast. Their light and water follow the forecast, but they are not live cameras.</p>
 <p><strong>Do not use this site to decide whether the water is safe.</strong> Check the beach, posted warnings and lifeguards.</p>
 <p><a href="/about.html">About and how ratings work</a> · <a href="/privacy.html">Privacy</a><span id="adv" hidden> · <a href="#">Advertise here</a></span></p>
 </div></footer>
 <noscript><style>#loading{display:none}</style></noscript>
 <script>window.PAGE={"beach":"pleasure-point"};window.SITE={"sponsors":[],"contact":"","ads":{"client":"","slot":""}};</script>
 <script src="/assets/santa-cruz.js?v=3fbf90b8"></script>
-<script src="/assets/engine.js?v=2dba08c0"></script>
+<script src="/assets/engine.js?v=b2e802c8"></script>
+<script>window.REAL={data:"/assets/real/",v:"42247775",shots:{"all": {"out": 1350, "down": 11.5, "inland": 330, "right": 60, "turn": 0, "lift": 0.05}, "waddell-creek": {"patch": -150, "views": [{"id": "cliff", "name": "From the beach", "east": -76, "north": -44, "up": 7, "head": 240, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -135, "north": -251, "up": 34, "head": 4, "down": 8, "fov": 42}, {"id": "above", "name": "Straight down", "east": -114, "north": -66, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "four-mile": {"houses": false, "patch": -100, "views": [{"id": "cliff", "name": "From the beach", "east": -6, "north": -6, "up": 7, "head": 225, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -209, "north": -421, "up": 34, "head": 349, "down": 7, "fov": 36}, {"id": "above", "name": "Straight down", "east": -38, "north": -38, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "natural-bridges": {"patch": -200, "inland": 70, "views": [{"id": "cliff", "name": "From the beach", "east": -79, "north": -216, "up": 7, "head": 200, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -276, "north": -319, "up": 34, "head": 76, "down": 7, "fov": 36}, {"id": "above", "name": "Straight down", "east": -92, "north": -254, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "mitchells-cove": {"patch": -100, "inland": 200, "views": [{"id": "cliff", "name": "From the cliff", "east": 0, "north": -146, "up": 15, "head": 180, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -150, "north": -316, "up": 34, "head": 56, "down": 7, "fov": 36}, {"id": "above", "name": "Straight down", "east": 0, "north": -194, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "cowells": {"patch": -450, "inland": 60, "right": 120, "views": [{"id": "cliff", "name": "From the beach", "east": 62, "north": -171, "up": 7, "head": 132, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -26, "north": -367, "up": 34, "head": 36, "down": 7, "fov": 34}, {"id": "above", "name": "Straight down", "east": 77, "north": -210, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "26th-ave": {"patch": -200, "inland": 170, "views": [{"id": "cliff", "name": "From the beach", "east": -50, "north": -137, "up": 7, "head": 200, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": 43, "north": -320, "up": 34, "head": 324, "down": 7, "fov": 34}, {"id": "above", "name": "Straight down", "east": -64, "north": -175, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "capitola": {"patch": -150, "inland": 190, "views": [{"id": "cliff", "name": "From the beach", "east": 0, "north": -178, "up": 7, "head": 212, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": 150, "north": -322, "up": 34, "head": 304, "down": 6.3, "fov": 32}, {"id": "above", "name": "Straight down", "east": 0, "north": -220, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "sunset": {"patch": -400, "inland": -120, "down": 12.5, "views": [{"id": "cliff", "name": "From the beach", "east": -320, "north": -185, "up": 7, "head": 240, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -372, "north": -388, "up": 34, "head": 4, "down": 8, "fov": 42}, {"id": "above", "name": "Straight down", "east": -357, "north": -206, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "manresa": {"inland": 260, "views": [{"id": "cliff", "name": "From the beach", "east": 165, "north": 139, "up": 7, "head": 230, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": -38, "north": 164, "up": 34, "head": 106, "down": 8, "fov": 42}, {"id": "above", "name": "Straight down", "east": 135, "north": 113, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "steamer-lane": {"right": 140, "landmarks": [{"type": "lighthouse", "east": -43, "north": 17, "turn": 90}], "views": [{"id": "cliff", "name": "From the cliff", "east": -10, "north": -60, "up": 15, "head": 168, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": 135, "north": -245, "up": 34, "head": 312, "down": 8, "fov": 42}, {"id": "above", "name": "Straight down", "east": 60, "north": -110, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "pleasure-point": {"views": [{"id": "cliff", "name": "From the cliff", "east": 103, "north": 282, "up": 12, "head": 200, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": 117, "north": -117, "up": 34, "head": 324, "down": 6.3, "fov": 31}, {"id": "above", "name": "Straight down", "east": 82, "north": 226, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}, "the-hook": {"views": [{"id": "cliff", "name": "From the cliff", "east": 89, "north": 244, "up": 20, "head": 200, "down": 3.5, "fov": 40}, {"id": "drone", "name": "Low drone", "east": 120, "north": -108, "up": 34, "head": 324, "down": 6.3, "fov": 33}, {"id": "above", "name": "Straight down", "east": 60, "north": 165, "up": 620, "head": 0, "down": 89.9, "fov": 36, "r": 600}]}}};</script>
+<script src="/assets/page.js?v=b2e802c8"></script>
+<script type="module" src="/assets/scene.js?v=b2e802c8"></script>
 </body>
 </html>

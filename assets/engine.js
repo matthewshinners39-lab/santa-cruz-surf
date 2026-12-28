@@ -111,7 +111,7 @@ const CP=view!=='map'?[]:[...G.coast.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(m=>
 if(view==='map')BEACHES.forEach(b=>{const[x,y]=proj(b.lon,b.lat);let best=null,bd=1e9;for(const p of CP){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=p}}[b.mx,b.my]=bd<1600?best:[x,y]});
 let zoom,ZA,ZT;if(view==='map'){ZA=[0,0,G.W,G.H];const[lo,la,tw]=TOWN.zoom,tc=proj(lo,la);ZT=[tc[0]-tw/2,tc[1]-tw*G.H/G.W/2-4,tw,tw*G.H/G.W];zoom=ZA}
 const PLACES=TOWN.places;
-function drawMap(){const cw=svgM.clientWidth||1000,ch=svgM.clientHeight||662,[zx,zy,zw,zh]=zoom,u=Math.max(zw/cw,zh/ch),vw=cw*u,vh=ch*u,vx=zx+zw/2-vw/2,vy=zy+zh/2-vh/2;const t=cur;
+function drawMap(){return;const cw=svgM.clientWidth||1000,ch=svgM.clientHeight||662,[zx,zy,zw,zh]=zoom,u=Math.max(zw/cw,zh/ch),vw=cw*u,vh=ch*u,vx=zx+zw/2-vw/2,vy=zy+zh/2-vh/2;const t=cur;
  const town=D.cells[D.beachCell[REF.town]],sd=NR(town.sd,t),sp=V(town.sp,t);
  let o=`<rect x="-3000" y="-3000" width="7000" height="7000" fill="#0b3954"/>`;
  o+=`<g transform="rotate(${(sd+180-180)%360} ${vx+vw/2} ${vy+vh/2})"><g id="swl" style="--sp:${(sp*.45).toFixed(1)}s">`;
@@ -122,7 +122,7 @@ function drawMap(){const cw=svgM.clientWidth||1000,ch=svgM.clientHeight||662,[zx
  o+=`<path d="${G.roads}" fill="none" stroke="#b69a6f" stroke-width="${2*u}"/>`;
  o+=`<path d="${G.coast}" fill="none" stroke="#8a6a44" stroke-width="${2.4*u}" stroke-linejoin="round"/>`;
  o+=`<path d="${G.piers}" fill="none" stroke="#5a3d22" stroke-width="${2.2*u}"/>`;
- const fs=13*u;o+=`<g font-family="Inter,sans-serif" font-size="${fs}" text-anchor="middle" paint-order="stroke" stroke-linejoin="round">`;
+ const fs=13*u;o+=`<g font-family="Barlow,sans-serif" font-size="${fs}" text-anchor="middle" paint-order="stroke" stroke-linejoin="round">`;
  for(const[n,lo,la]of PLACES){const[x,y]=proj(lo,la);if(x<vx||x>vx+vw||y<vy||y>vy+vh)continue;const sea=/Bay|Ocean/.test(n);o+=`<text x="${x}" y="${y}" fill="${sea?'#9cc3d6':'#5a4630'}" stroke="${sea?'#0b3954':'#dcc59d'}" stroke-width="${3*u}" font-style="${sea?'italic':'normal'}" font-weight="600">${esc(n)}</text>`}
  o+=`</g>`;
  // pins + labels
@@ -134,7 +134,7 @@ function drawMap(){const cw=svgM.clientWidth||1000,ch=svgM.clientHeight||662,[zx
   const txt=`${b.name} · ${range(r)}`,w=txt.length*7.2+16,h=22;let L=null;
   for(const[dx,dy]of offs){const x=px+dx-w/2,y=py+dy-h/2;if(x<2||x+w>cw-2||y+h>ch-2)continue;if(!hit(x,y,w,h)){L=[x,y,w,h];break}}
   const g=`<a href="${PATH}${b.id}/" data-i="${i}" aria-label="${esc(b.name)}, ${esc(r.label)}, ${esc(range(r))}">`;
-  if(L){placed.push(L);const[x,y,w2,h2]=L;lab+=`${g}<line x1="${b.mx}" y1="${b.my}" x2="${vx+(x+w2/2)*u}" y2="${vy+y*u}" stroke="#fff" stroke-opacity=".6" stroke-width="${u}"/><rect x="${vx+x*u}" y="${vy+y*u}" width="${w2*u}" height="${h2*u}" rx="${11*u}" fill="#06131f" fill-opacity=".85"/><circle cx="${vx+(x+10)*u}" cy="${vy+(y+h2/2)*u}" r="${4*u}" fill="${r.col}"/><text x="${vx+(x+w2/2+5)*u}" y="${vy+(y+15)*u}" font-size="${12.5*u}" font-family="Inter,sans-serif" font-weight="600" fill="#fff" text-anchor="middle">${esc(txt)}</text></a>`}
+  if(L){placed.push(L);const[x,y,w2,h2]=L;lab+=`${g}<line x1="${b.mx}" y1="${b.my}" x2="${vx+(x+w2/2)*u}" y2="${vy+y*u}" stroke="#fff" stroke-opacity=".6" stroke-width="${u}"/><rect x="${vx+x*u}" y="${vy+y*u}" width="${w2*u}" height="${h2*u}" rx="${11*u}" fill="#06131f" fill-opacity=".85"/><circle cx="${vx+(x+10)*u}" cy="${vy+(y+h2/2)*u}" r="${4*u}" fill="${r.col}"/><text x="${vx+(x+w2/2+5)*u}" y="${vy+(y+15)*u}" font-size="${12.5*u}" font-family="Barlow,sans-serif" font-weight="600" fill="#fff" text-anchor="middle">${esc(txt)}</text></a>`}
   pin+=`${g}<circle class="pin" cx="${b.mx}" cy="${b.my}" r="${8*u}" fill="${r.col}" stroke="#06131f" stroke-width="${2.5*u}"/></a>`});
  o+=lab+pin;svgM.setAttribute('viewBox',[vx,vy,vw,vh].join(' '));svgM.innerHTML=o;}
 if(view==='map'){
@@ -188,7 +188,10 @@ function sky(e,cc){const night=['#070d24','#1b2850'],dusk=['#34407a','#f2925f'],
 const FAR={south:[[0,.07],[.08,.075],[.16,.05],[.24,.035],[.3,.03],[.36,.045],[.44,.06],[.5,.085],[.56,.07],[.61,.04],[.65,.02],[.69,.008],[.72,0]],
  southeast:[[0,.02],[.1,.03],[.2,.025],[.3,.04],[.42,.05],[.55,.06],[.65,.08],[.72,.07],[.8,.05],[.86,.03],[.9,.01],[.93,0]],
  open:[[0,.012],[.05,.006],[.09,0]],west:[[.74,0],[.8,.015],[.86,.03],[.92,.05],[1,.07]]};
-function paint(clk){if(!S||!W||!B)return;if(look()==='poster')return paintPoster(clk);cx.save();cx.translate(W/2,H/2);cx.rotate(-.006);cx.scale(1.015,1.015);cx.translate(-W/2,-H/2);cx.filter=`blur(${Math.max(.6,W/1000).toFixed(2)}px)`;paintCam(clk);cx.filter='none';cx.restore();camFX(clk)}
+function paint(clk){return;if(!S||!W||!B)return;if(look()==='poster')return paintPoster(clk);cx.save();cx.translate(W/2,H/2);cx.rotate(-.006);cx.scale(1.015,1.015);cx.translate(-W/2,-H/2);paintCam(clk);cx.restore();soften();camFX(clk)}
+// blur the finished picture once; a filter left on while drawing would blur every shape separately, which is very slow
+const SOFT=document.createElement('canvas');
+function soften(){if(SOFT.width!==cv.width||SOFT.height!==cv.height){SOFT.width=cv.width;SOFT.height=cv.height}SOFT.getContext('2d').drawImage(cv,0,0);cx.filter=`blur(${Math.max(.6,W/1000).toFixed(2)}px)`;cx.drawImage(SOFT,0,0,W,H);cx.filter='none'}
 function paintCam(clk){
 const{e,cc,code,vis,eff,sp,sd,ws,tv,mo,sunf,r}=S;
  const L=clamp((e+.35)/.7,.12,1),dark=c=>mix('#050a16',c,L);
@@ -263,7 +266,7 @@ function drawExtras(dark,hz,yw,cliff){
  if(B.x.includes('stairs'))stairs(dark,cliff);
 }
 function drawLabels(hz,yw,cliff,yAt,pb,bg,fg){
- cx.font=`600 ${W<500?12:14}px Inter,sans-serif`;cx.textAlign='center';
+ cx.font=`600 ${W<500?12:14}px Barlow,sans-serif`;cx.textAlign='center';
  const lab=(t,x,y)=>{const w=cx.measureText(t).width+14;x=clamp(x,w/2+4,W-w/2-4);cx.fillStyle=bg;cx.beginPath();cx.roundRect(x-w/2,y-11,w,22,11);cx.fill();cx.fillStyle=fg;cx.fillText(t,x,y+5)};
  for(const[t,xf,kind]of B.labs){if(W<520&&kind==='path')continue;const x=W*xf;const y=kind==='far'?hz-H*.09-14:kind==='break'?yAt(pb-.12,x)-6:kind==='break2'?yAt(pb+.16,x)+18:kind==='path'?cliff+6+H*.075:kind==='lh'?hz+H*.13:kind==='arch'?hz+(yw-hz)*.42-H*.16:kind==='wharf'||kind==='cwharf'?hz+(yw-hz)*.55:kind==='dip'?hz-H*.11:kind==='ven'?yw-H*.25:kind==='stairs'?cliff-H*.2:yw+(H-yw)*.5;lab(t,x,y)}
 }
@@ -303,7 +306,6 @@ function paintPoster(clk){const{e,cc,eff,sp,tv,mo,sunf,r}=S,p=pal(e),L=clamp((e+
  else{cx.fillStyle=p.sa;cx.fillRect(0,yw,W,H);cx.fillStyle=mix(p.sa,p.w1,.25);cx.fillRect(0,yw,W,H*.03);if(B.fg==='dunes'){cx.fillStyle=p.gr;cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=W/12)cx.lineTo(x,H*.9-Math.abs(Math.sin(x*.006))*H*.08);cx.lineTo(W,H);cx.fill()}}
  drawExtras(tone,hz,yw,cliff);
  const yAt=(pp,x)=>hz+(yw-hz)*Math.pow(pp,1.35);drawLabels(hz,yw,cliff,yAt,.5,rgba(p.w2,.85),p.fo);
- const tc=e>.15?p.w2:p.fo;cx.fillStyle=tc;cx.textAlign='left';cx.font=`700 ${Math.round(clamp(H*.11,28,64))}px "Barlow Condensed",sans-serif`;cx.fillText(B.name,W*.035,H*.13);cx.font=`600 ${Math.round(clamp(H*.035,12,18))}px Inter,sans-serif`;cx.fillText(`${range(r)} · ${S.r.sh.toFixed(0)} ft ${cmp(S.sd)} at ${Math.round(sp)} s`,W*.037,H*.13+clamp(H*.05,16,26));
  cx.globalAlpha=.45;cx.fillStyle=cx.createPattern(grain(),'repeat');cx.fillRect(0,0,W,H);cx.globalAlpha=1;
  const bw=Math.max(6,W*.01);cx.strokeStyle=p.fo;cx.lineWidth=bw;cx.strokeRect(bw/2,bw/2,W-bw,H-bw)}
 /* ----- surf-cam finish ----- */
@@ -326,7 +328,7 @@ function drawXS(clk){if(!S||!B)return;const r=xs.getBoundingClientRect();if(!r.w
  const dkm=(document.documentElement.dataset.theme==='dark')||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const k=H2/34,ft=y=>H2*.56-y*k,X0=W2<500?40:56,X1=W2-10,fs=W2<500?11:13,bedf=BED[B.bed],shoreCliff=B.shore==='cliff';
  const elev=u=>shoreCliff&&u>.93?18:bedf(u),bx=x=>(x-X0)/(X1-X0);
- c.font=`500 ${fs}px Inter,sans-serif`;c.fillStyle=mute;c.strokeStyle=mute;c.textAlign='right';c.lineWidth=1;
+ c.font=`500 ${fs}px Barlow,sans-serif`;c.fillStyle=mute;c.strokeStyle=mute;c.textAlign='right';c.lineWidth=1;
  for(const y of[-10,-5,0,5,10]){c.globalAlpha=.3;c.beginPath();c.moveTo(X0,ft(y));c.lineTo(X1,ft(y));c.stroke();c.globalAlpha=1;c.fillText(`${y>0?'+':''}${y} ft`,X0-6,ft(y)+4)}
  const tide=S.tv,Hs=S.eff,Lpx=clamp(S.sp*16,60,W2*.45),v=Lpx/S.sp;let brk=null;const surf=[];
  for(let x=X0;x<=X1;x+=2){const u=bx(x),be=elev(u),dep=tide-be;if(dep<=0){surf.push([x,null]);continue}let a=Hs/2*(1+Math.max(0,10-dep)/16);const ph=(x-X0-clk*v)/Lpx*2*Math.PI;let y=tide+a*Math.cos(ph);if(Hs>0&&dep<1.28*Hs){if(brk===null)brk=x;y=tide+Math.max(0,Math.cos(ph))*Math.min(a,dep*.45)}surf.push([x,Math.min(ft(y),ft(be))])}
@@ -336,15 +338,15 @@ function drawXS(clk){if(!S||!B)return;const r=xs.getBoundingClientRect();if(!r.w
  c.fillStyle=dkm?'#5a4632':'#c9a77a';c.beginPath();c.moveTo(X0,H2);for(let x=X0;x<=X1;x+=2)c.lineTo(x,ft(elev(bx(x))));c.lineTo(X1,H2);c.fill();
  if(shoreCliff){c.fillStyle=dkm?'#3d3226':'#8a6a44';const xc0=X0+(X1-X0)*.93;c.fillRect(xc0,ft(18),X1-xc0+10,H2)}
  c.setLineDash([5,4]);c.lineWidth=1;c.strokeStyle=mute;c.beginPath();c.moveTo(X0,ft(0));c.lineTo(X1,ft(0));c.stroke();c.strokeStyle='#ff6b4a';c.beginPath();c.moveTo(X0,ft(tide));c.lineTo(X1,ft(tide));c.stroke();c.setLineDash([]);
- c.textAlign='left';c.font=`600 ${fs}px Inter,sans-serif`;c.fillStyle='#ff6b4a';c.fillText(`Tide ${tide.toFixed(1)} ft`,X0+6,ft(tide)-6);c.fillStyle=mute;c.fillText('Lowest low tide (MLLW)',X0+6,ft(0)+fs+3);
+ c.textAlign='left';c.font=`600 ${fs}px Barlow,sans-serif`;c.fillStyle='#ff6b4a';c.fillText(`Tide ${tide.toFixed(1)} ft`,X0+6,ft(tide)-6);c.fillStyle=mute;c.fillText('Lowest low tide (MLLW)',X0+6,ft(0)+fs+3);
  c.fillStyle=ink;c.fillText(`${S.r.sh.toFixed(1)} ft ${cmp(S.sd)} swell at ${Math.round(S.sp)} s → about ${range(S.r)} here`,X0+6,fs+6);
  const feat=B.bed==='beach'?['Sandbar',.6]:B.bed==='point'?['Point reef',.5]:['Reef',.55];c.fillStyle=dkm?'#e3eef3':'#3b2a18';c.textAlign='center';c.fillText(feat[0],X0+(X1-X0)*feat[1],Math.min(H2-6,ft(elev(feat[1]))+fs+6));
  c.fillText(shoreCliff?'Cliff':'Beach',X0+(X1-X0)*.96,Math.min(ft(shoreCliff?14:4),H2-6));
  if(brk!==null&&Hs>=.8){c.strokeStyle='#ff6b4a';c.fillStyle='#ff6b4a';c.beginPath();c.moveTo(brk,fs*2.6);c.lineTo(brk,ft(tide+Hs*.6));c.stroke();c.textAlign=brk>W2*.6?'right':'left';c.fillText('Waves break here',brk+(brk>W2*.6?-6:6),fs*2.6+4);
-  if(S.daylight){const sx=brk-14,sy=ft(tide)-1,hs=5.5*k;c.fillStyle=ink;c.fillRect(sx-1.5,sy-hs*.8,3,hs*.72);c.beginPath();c.arc(sx,sy-hs*.88,hs*.1,0,7);c.fill();c.fillRect(sx-10,sy,20,2.5);c.textAlign='right';c.font=`500 ${fs-1}px Inter,sans-serif`;c.fillText('5½ ft surfer',sx-12,sy-hs*.45)}}
+  if(S.daylight){const sx=brk-14,sy=ft(tide)-1,hs=5.5*k;c.fillStyle=ink;c.fillRect(sx-1.5,sy-hs*.8,3,hs*.72);c.beginPath();c.arc(sx,sy-hs*.88,hs*.1,0,7);c.fill();c.fillRect(sx-10,sy,20,2.5);c.textAlign='right';c.font=`500 ${fs-1}px Barlow,sans-serif`;c.fillText('5½ ft surfer',sx-12,sy-hs*.45)}}
  const wk=S.r.wk,ws=Math.round(S.ws),wy=fs*4.2,wx=X0+(X1-X0)*.25,dir=wk==='offshore'?-1:wk==='onshore'?1:0,len=clamp(ws*3.5,14,80);c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=2;
  if(dir){c.beginPath();c.moveTo(wx,wy);c.lineTo(wx+dir*len,wy);c.stroke();c.beginPath();c.moveTo(wx+dir*len,wy);c.lineTo(wx+dir*(len-7),wy-4);c.lineTo(wx+dir*(len-7),wy+4);c.fill()}
- c.textAlign='left';c.font=`600 ${fs}px Inter,sans-serif`;c.fillText(`Wind ${ws} mph ${wk==='light'?'(light)':wk}`,wx+(dir>0?len+8:10),wy+4);
+ c.textAlign='left';c.font=`600 ${fs}px Barlow,sans-serif`;c.fillText(`Wind ${ws} mph ${wk==='light'?'(light)':wk}`,wx+(dir>0?len+8:10),wy+4);
 }
 function bluff(x0,hz,yw,dir,dark){const w=W*.16;cx.fillStyle=dark('#a7825a');cx.beginPath();cx.moveTo(x0,hz+H*.02);cx.lineTo(x0+dir*w*.55,hz+H*.03);cx.lineTo(x0+dir*w*.8,yw-H*.03);cx.lineTo(x0+dir*w,yw+H*.03);cx.lineTo(x0+dir*w*.7,H);cx.lineTo(x0,H);cx.fill();cx.fillStyle=dark('#6f8f4e');cx.beginPath();cx.moveTo(x0,hz+H*.005);cx.lineTo(x0+dir*w*.6,hz+H*.025);cx.lineTo(x0+dir*w*.5,hz+H*.045);cx.lineTo(x0,hz+H*.04);cx.fill();cx.strokeStyle=dark('#8a6a44');cx.lineWidth=1;for(let i=1;i<6;i++){cx.beginPath();cx.moveTo(x0+dir*w*.1*i,hz+H*.06*i);cx.lineTo(x0+dir*w*(.1*i+.25),hz+H*.06*i+3);cx.stroke()}}
 function cypress(x,base,h,col){cx.fillStyle=col;cx.fillRect(x-4,base-h*.55,8,h*.55);cx.save();cx.translate(x,base-h);for(const[dx,dy,w,hh]of[[0,.1,.7,.16],[-.3,.26,.6,.14],[.28,.34,.65,.15],[-.12,.48,.5,.13],[.22,.02,.4,.12],[.45,.2,.35,.1]]){for(let j=0;j<5;j++){cx.beginPath();cx.ellipse((dx+(j-2)*w*.16)*h,(dy+Math.sin(j*2.1)*.025)*h,w*h*.16,hh*h*.5,0,0,7);cx.fill()}}cx.restore();cx.strokeStyle=col;cx.lineWidth=4;cx.beginPath();cx.moveTo(x,base-h*.5);cx.lineTo(x-h*.2,base-h*.75);cx.moveTo(x,base-h*.6);cx.lineTo(x+h*.18,base-h*.68);cx.stroke()}
@@ -357,20 +359,43 @@ function venetian(dark,yw){const cols=['#e5734f','#f2c14e','#7fb3a5','#d9667b','
 function stairs(dark,cliff){const x=W*.86;cx.strokeStyle=dark('#6b4a2c');cx.lineWidth=3;cx.beginPath();let y=cliff,dx=1;cx.moveTo(x,y);for(let i=0;i<4;i++){const nx=x+dx*W*.05;y-=H*.035;cx.lineTo(nx,y);dx=-dx;cx.lineTo(nx,y)}cx.stroke()}
 function drawSurfer(x,y,s,ride,dir){const L=clamp((S.e+.35)/.7,.12,1),body=mix('#050a16','#1a1a1a',L),board=mix('#050a16','#f4efe4',L);cx.save();cx.translate(x,y);cx.scale(s*H/500*(dir<0?1:-1),s*H/500);cx.fillStyle=board;cx.beginPath();cx.ellipse(0,4,13,2.2,ride?-.2:0,0,7);cx.fill();cx.fillStyle=body;if(ride){cx.fillRect(-2,-12,4,13);cx.beginPath();cx.arc(0,-15,3,0,7);cx.fill();cx.fillRect(-9,-9,18,2.5)}else{cx.fillRect(-2,-6,4,9);cx.beginPath();cx.arc(0,-9,2.8,0,7);cx.fill()}cx.restore()}
 
-function beachStats(){const b=B,t=cur,r=rate(b,t),sn=sun(t),mo=moon(t),w=b.w,tv=r.tv;
- const pct=f=>Math.round(f*100);
- $('bstats').innerHTML=[
- ['Estimated surf here',`${!r.s?'<1':r.lo>=r.hi?r.hi:`${r.lo}–${r.hi}`}<small>ft</small>`,`Rating <em>${esc(r.label)}</em>. This break gets about ${pct(r.f1)}% of the ${cmp(r.sd)} swell.`],
- ['Primary swell',`${r.sh.toFixed(1)}<small>ft @ ${r.sp.toFixed(0)} s</small>${arrow(r.sd)}`,`From the ${cmp(r.sd)} (${r.sd}°), NWS forecast offshore. Reaches here at about ${pct(r.f1)}%.`],
- ['Secondary swell',r.h2>0?`${r.h2.toFixed(1)}<small>ft @ ${r.p2} s</small>${arrow(r.d2)}`:'None',r.h2>0?`From the ${cmp(r.d2)} (${r.d2}°). Reaches here at about ${pct(r.f2)}%.`:'No second swell in the forecast this hour.'],
- ['Wind',`${Math.round(r.ws)}<small>mph ${cmp(r.wd)}</small>${arrow(r.wd)}`,`Gusts ${Math.round(V(w.wg,t))} mph. <em>${esc(r.wk==='light'?'light, near glassy':r.wk)}</em> here; offshore for this break is from the ${cmp(b.off)}.`],
- ['Tide',`${tv.v.toFixed(1)}<small>ft ${tv.rising?'rising':'falling'}</small>`,`${tideTxt(tv,t)} Works best around ${b.tl[0]} to ${b.tl[1]} ft: <em>${r.tideOk?'in range now':'outside that now'}</em>.`],
- waterCard(),
- ['Time of day',esc(clock(t)),sunTxt(sn,t)],
- ['Air and sky',`${Math.round(V(w.at,t))}<small>°F</small>`,`${esc(WX[NR(w.code,t)]||'Mixed')}, ${Math.round(V(w.cc,t))}% cloud. ${mo.name}, ${Math.round(mo.ill*100)}% lit.`]].map(card).join('');
- $('pill').innerHTML=`Surf <b style="background:${r.col}">${esc(r.label)}</b>${esc(range(r))}`;
- $('lede').textContent=when()+`${range(r)} on ${/^(8|11|18)/.test(r.sh.toFixed(0))?'an':'a'} ${r.sh.toFixed(0)} ft ${cmp(r.sd)} swell at ${r.sp.toFixed(0)} s, ${Math.round(r.ws)} mph ${r.wk} wind, tide ${tv.v.toFixed(1)} ft and ${tv.rising?'rising':'falling'}.`;
- $('stamp').textContent=`${dayhr(t)} ${TOWN.tzName}${live?' · live':''}`;
+const LONG='north,north-northeast,northeast,east-northeast,east,east-southeast,southeast,south-southeast,south,south-southwest,southwest,west-southwest,west,west-northwest,northwest,north-northwest'.split(',');
+const from=d=>LONG[C16.indexOf(cmp(d))],minus=x=>String(x).replace('-','\u2212');
+// Swell compass: how much swell this break picks up from each direction, with the current swell and wind
+function drawRose(r){const R=130,at=(az,q)=>{const a=az*Math.PI/180;return[(200+q*Math.sin(a)).toFixed(1),(200-q*Math.cos(a)).toFixed(1)]};
+ const wedge=(lo,hi,q)=>{const[x0,y0]=at(lo,q),[x1,y1]=at(hi,q);return`M200 200L${x0} ${y0}A${q} ${q} 0 ${hi-lo>180?1:0} 1 ${x1} ${y1}Z`},arc=(lo,hi,q)=>{const[x0,y0]=at(lo,q),[x1,y1]=at(hi,q);return`M${x0} ${y0}A${q} ${q} 0 0 1 ${x1} ${y1}`};
+ const arrowIn=(az,q0,q1,w,cls)=>{const[x0,y0]=at(az,q0),[x1,y1]=at(az,q1+w*1.6),[tx,ty]=at(az,q1),a=az*Math.PI/180,h=w*1.5,ox=h*Math.cos(a),oy=h*Math.sin(a);return`<g class="${cls}"><path d="M${x0} ${y0}L${x1} ${y1}" stroke-width="${w}"/><path class="hd" d="M${tx} ${ty}L${+x1+ox} ${+y1+oy}L${x1-ox} ${y1-oy}Z"/></g>`};
+ let o=`<circle cx="200" cy="200" r="${R}" class="sea"/><path class="land" d="${wedge(B.faces+90,B.faces+270,R)}"/>`;
+ for(const q of[.25,.5,.75,1])o+=`<circle cx="200" cy="200" r="${20+q*(R-26)}" class="ring"/>`;
+ for(const[lo,hi,f]of B.win)o+=`<path class="petal" d="${wedge(lo,hi,20+f*(R-26))}"/>`;
+ o+=`<circle cx="200" cy="200" r="${R}" class="rim"/><path class="off" d="${arc(B.off-50,B.off+50,R+5)}"/>`;
+ for(const[l,az]of[['N',0],['E',90],['S',180],['W',270]]){const[x,y]=at(az,R+23);o+=`<text x="${x}" y="${+y+6}">${l}</text>`}
+ if(r.h2>0&&r.d2!=null)o+=arrowIn(r.d2,R-4,52,3,'sw two');
+ o+=arrowIn(r.sd,R-4,16,clamp(3+r.sh*.8,4,14),'sw')+arrowIn(r.wd,196,R+36,clamp(3+r.ws*.2,3,8),'wi');
+ $('rose').innerHTML=o;$('rose').setAttribute('aria-label',`Compass for ${B.name}. Swell from the ${from(r.sd)}, wind from the ${from(r.wd)}, ${r.wk}.`)}
+// Tide staff: a harbor tide board from -2 to 7 ft, with the usual best range and the level now
+function drawStaff(r){const y=f=>300-f*40+10,v=clamp(r.tv.v,-2,7),x=62;let o=`<rect x="0" y="${y(v)}" width="170" height="${400-y(v)}" class="water"/>`;
+ for(let f=-2;f<7;f++){o+=`<rect x="${x}" y="${y(f+1)}" width="30" height="40" class="${f%2?'b1':'b2'}"/>`;for(let k=1;k<4;k++)o+=`<path class="tick ${f%2?'':'inv'}" d="M${x} ${y(f)-k*10}h${k===2?16:9}"/>`}
+ for(let f=-1;f<7;f++)o+=`<text x="${x-20}" y="${y(f)+6}" text-anchor="end">${minus(f)}</text>`;
+ o+=`<path class="best" d="M${x-7} ${y(B.tl[1])}V${y(B.tl[0])}"/><path class="lvl" d="M${x-2} ${y(v)}h44"/><text class="now" x="${x+48}" y="${clamp(y(v)+7,20,372)}">${minus(r.tv.v.toFixed(1))}</text><text class="un" x="${x+48}" y="${clamp(y(v)+25,38,390)}">ft ${r.tv.rising?'rising':'falling'}</text>`;
+ $('staff').innerHTML=o;$('staff').setAttribute('aria-label',`Tide ${r.tv.v.toFixed(1)} ft and ${r.tv.rising?'rising':'falling'}. Usual best range ${B.tl[0]} to ${B.tl[1]} ft.`)}
+function beachStats(){const b=B,t=cur,r=rate(b,t),sn=sun(t),mo=moon(t),w=b.w,tv=r.tv,pct=f=>Math.round(f*100),row=([k,v,s,c])=>`<div${c?` class="${c}"`:''}><dt>${k}</dt><dd><b>${v}</b> ${s}</dd></div>`;
+ const reach=r.f1>=.85?`${b.name} is wide open to it`:r.f1>=.6?`${b.name} gets most of it`:r.f1>=.35?`${b.name} gets part of it`:`most of it misses ${b.name}`;
+ const wind={offshore:'offshore, which holds the waves up',onshore:'onshore, which roughs the waves up','cross-shore':'across the waves',light:'too light to matter much'}[r.wk];
+ const lim=`${b.tl[0]} to ${b.tl[1]} ft`,where=r.tideOk?'inside':tv.v>b.tl[1]?'above':'below';
+ $('forces').innerHTML=[
+  ['Swell',`${r.sh.toFixed(1)} ft at ${r.sp.toFixed(0)} seconds`,`from the ${from(r.sd)}. ${esc(reach[0].toUpperCase()+reach.slice(1))}: about ${pct(r.f1)}% arrives.`,'f1'],
+  ['Wind',`${Math.round(r.ws)} mph`,`from the ${from(r.wd)}, gusting to ${Math.round(V(w.wg,t))}. It's ${wind}.`,'f2'],
+  ['Tide',`${minus(tv.v.toFixed(1))} ft, ${tv.rising?'rising':'falling'}`,`and ${where} the usual best range of ${minus(lim)}. ${tideTxt(tv,t)}`,'f3']].map(row).join('');
+ const o=D.obs.buoy||D.obs.gauge,at=D.obs.buoy?`<a href="https://www.ndbc.noaa.gov/station_page.php?station=${TOWN.buoy.id}">buoy ${TOWN.buoy.id}</a>, about ${Math.round(Math.hypot((b.lat-TOWN.buoy.lat)*69,(b.lon-TOWN.buoy.lon)*69*Math.cos(b.lat*Math.PI/180)))} miles away`:`the ${esc(TOWN.gauge.name)}`;
+ $('also').innerHTML=[
+  ['Second swell',r.h2>0?`${r.h2.toFixed(1)} ft at ${r.p2} seconds`:'None',r.h2>0?`from the ${from(r.d2)}. About ${pct(r.f2)}% arrives.`:'in the forecast for this hour.'],
+  ['Water',o?`${o.f.toFixed(0)}°F`:'No reading',o?`at ${at}, measured ${esc(dayhr(ix(o.t)))}. It can differ at the beach.`:'is available right now.'],
+  ['Daylight',`${esc(clock(sn.r))} to ${esc(clock(sn.s))}`,t>=sn.r&&t<=sn.s?`${(sn.s-t).toFixed(1)} hours of light left.`:t<sn.r?`Sunrise in ${(sn.r-t).toFixed(1)} hours.`:'The sun has set.'],
+  ['Air and sky',`${Math.round(V(w.at,t))}°F`,`and ${esc((WX[NR(w.code,t)]||'Mixed').toLowerCase())}, ${Math.round(V(w.cc,t))}% cloud. ${mo.name}.`]].map(row).join('');
+ drawRose(r);drawStaff(r);
+ $('pill').innerHTML=`<span class="tm">${live?'Right now':esc(dfmt(t,{weekday:'long',hour:'numeric'}))}</span><b>${esc(range(r))}</b><span class="rt" style="background:${r.col}">${esc(r.label)}</span>`;
+ $('stamp').textContent=`${dayhr(t)} ${TOWN.tzName}`;
  const sn2=sun(t);S={e:sn2.e,sunf:sn2.f,cc:V(w.cc,t),code:NR(w.code,t),vis:V(w.vis,t),eff:r.eff,sp:r.sp,sd:r.sd,ws:r.ws,tv:tv.v,mo,r,daylight:sn2.e>.05};e_lamp=sn2.e<0;
 }
 
@@ -392,7 +417,9 @@ const roTL=new ResizeObserver(drawTL);roTL.observe(svgT);
 let live=true,cur=0,playing=null;const when=()=>live?'Right now: ':dfmt(cur,{weekday:'long',hour:'numeric'})+': ';
 function render(){if(view==='map'){drawMap();mapStats()}else{beachStats();syncLook();if(reduce.matches){paint(0);drawXS(0)}}drawTL();$('rng').value=Math.round(cur);$('now').classList.toggle('on',live);$('when').textContent=dayhr(cur);
  $('tlh').textContent=view==='map'?'The days ahead: surf and tide':`The days ahead at ${B.name}`;$('kb').textContent=view==='map'?'Best estimated surf, any break (ft)':'Estimated surf here (ft)';
- const nw=nowIdx(),oor=$('oor');if(live&&(nw>N-1||nw<0)){oor.style.display='block';oor.textContent=`The loaded forecast covers ${dfmt(0,{month:'short',day:'numeric'})} to ${dfmt(N-1,{month:'short',day:'numeric'})}; it is now outside that range, so the ${nw<0?'first':'last'} hour is shown. Reload the page.`}else oor.style.display='none'}
+ const nw=nowIdx(),oor=$('oor');if(live&&(nw>N-1||nw<0)){oor.style.display='block';oor.textContent=`The loaded forecast covers ${dfmt(0,{month:'short',day:'numeric'})} to ${dfmt(N-1,{month:'short',day:'numeric'})}; it is now outside that range, so the ${nw<0?'first':'last'} hour is shown. Reload the page.`}else oor.style.display='none';tell()}
+function tell(){const one=b=>{const r=rate(b,cur),w=b.w;return{range:range(r),label:r.label,col:r.col,eff:r.eff,sp:r.sp,sd:r.sd,sh:r.sh,ws:r.ws,wd:r.wd,wk:r.wk,cc:V(w.cc,cur),tv:r.tv.v}},L=B?[B]:BEACHES,breaks={};
+ for(const b of L)breaks[b.id]=one(b);window.SURF={ms:T0+cur*36e5-D.off*36e5,breaks,here:B?breaks[B.id]:null,live,cur,first:D.first,n:N,when:live?'Right now':dfmt(cur,{weekday:'long',hour:'numeric'}),swellFrom:B?from(breaks[B.id].sd):'',windFrom:B?from(breaks[B.id].wd):''};dispatchEvent(new Event('surf'))}
 function set(t,isLive){live=!!isLive;cur=clamp(t,D.first,N-1);render()}
 function sponsors(){const here=view==='map'?'map':B.id,L=SPONSORS.filter(s=>[].concat(s.where).includes(here)&&/^https?:\/\//.test(s.url));$('spons').hidden=!L.length;$('spons').querySelector('.wrap').innerHTML=L.map(s=>`<a class="spon" href="${esc(s.url)}" target="_blank" rel="sponsored noopener"><small>Sponsored</small><b>${esc(s.name)}</b><span>${esc(s.text)}</span></a>`).join('')}
 function stopPlay(){if(playing){clearInterval(playing);playing=null;$('play').textContent='Play';$('play').classList.remove('on')}}
