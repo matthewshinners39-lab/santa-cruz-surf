@@ -39,7 +39,7 @@ Set `base` in `build/site.json`, then run `build.py` and `realistic/make.py`. Th
 ## Sponsors and ads (`build/site.json`)
 - `sponsors`: `{"name": "", "url": "https://…", "text": "", "where": ["map", "cowells"]}`. Always labelled "Sponsored".
 - `contact`: public email for the "Advertise here" link. Blank hides the link.
-- `ads`: AdSense client and slot ids. Blank keeps ads off. Before switching ads on, update the privacy page and add `ads.txt`.
+- `ads`: AdSense client and slot ids. The client id adds Google's site tag to every page and writes `ads.txt`. Ads stay off until `slot` is filled in too. Before filling it in, update the "Google ads" part of the privacy page and set up Google's consent message.
 
 ## Data
 All live data is US government data, fetched by the visitor's browser: the National Weather Service grid and marine forecasts, NOAA tides and water temperature, and NDBC buoy 46236 through `functions/api/buoy.js`. Results are kept in the browser for 30 minutes. A beach page downloads only its own forecast. If a feed fails, the nearest break or tide station is used and the footer says so; if there is no swell or tide data, the page shows "Try again" and the guide still works. Don't present the site's ratings as official or imply NOAA/NWS endorsement.
