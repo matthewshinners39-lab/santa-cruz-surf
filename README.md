@@ -1,6 +1,6 @@
-# Santa Cruz surf map
+# SwellTowns: Santa Cruz surf map
 
-Live swell, wind and tide for twelve Santa Cruz surf breaks: one town map, and a page with a guide for each beach. It is a static site hosted on Cloudflare Pages (project `santacruzsurfmap`), which publishes every push to `main`.
+Live swell, wind and tide for twelve Santa Cruz surf breaks: one town map, and a page with a guide for each beach. It is a static site hosted on Cloudflare Pages (https://swelltowns.app, project `santacruzsurfmap`), which publishes every push to `main`.
 
 ## Folders
 | Path | What it is |
