@@ -1,6 +1,6 @@
 // Real trees in place of the photo stretched over a laser surface. Each one stands where the survey found a crown,
 // with its measured height and the colour of the photo there.
-import * as T from './three.js?v=e09b6b4f';
+import * as T from './three.js?v=b61e3ebc';
 let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function leafTexture(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
  for(let i=0;i<620;i++){const a=rnd()*7,r=Math.pow(rnd(),.62)*104,l=9+rnd()*13,v=120+rnd()*135|0;x.save();x.translate(128+Math.cos(a)*r,128+Math.sin(a)*r);x.rotate(a+(rnd()-.5)*2.4);x.fillStyle=`rgb(${v},${v},${v})`;x.beginPath();x.ellipse(0,0,l,2.6+rnd()*3.4,0,0,7);x.fill();x.restore()}

@@ -1,7 +1,7 @@
 // A closer, more physical ocean and sky, for views near the water. Only used on beaches that list "views" in shots.json.
 // Wind waves: a sum of waves whose steepness follows the measured wind (Cox and Munk). Swell: travel times solved over
 // the depth, so crests bend round the point and break where the water gets too shallow. Sky: scattered sunlight plus cloud volume.
-import * as T from './three.js?v=e09b6b4f';
+import * as T from './three.js?v=b61e3ebc';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),TAU=Math.PI*2;
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 
