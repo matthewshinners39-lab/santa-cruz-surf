@@ -1,8 +1,8 @@
 // The realistic view: USGS aerial photos draped over laser-surveyed heights, with moving water and a sky set by the real sun.
 // World units are Web Mercator metres from ORIGIN: x east, y up, z south. UP turns true metres of height into the same units.
-import * as T from './three.js?v=b61e3ebc';
-import {makeOcean} from './ocean.js?v=b61e3ebc';
-import {plant,ledges,houses,lighthouse} from './trees.js?v=b61e3ebc';
+import * as T from './three.js?v=0dad5972';
+import {makeOcean} from './ocean.js?v=0dad5972';
+import {plant,ledges,houses,lighthouse} from './trees.js?v=0dad5972';
 const $=id=>document.getElementById(id),TOWN=window.TOWN,ID=window.PAGE.beach,DATA=window.REAL.data;
 const ORIGIN=[-13582000,4435500],COAST=[80000,45000],UP=1/Math.cos(TOWN.lat*Math.PI/180),R2=Math.PI/180;
 const merc=(lon,lat)=>[lon*20037508.342789244/180-ORIGIN[0],-(Math.log(Math.tan(Math.PI/4+lat*R2/2))*6378137-ORIGIN[1])];
@@ -72,9 +72,9 @@ function relief(w,d,nx,ny,at){const n=nx*ny,p=new Float32Array(n*3),q=new Float3
  const ix=new Uint32Array((nx-1)*(ny-1)*6);for(let j=0,k=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+nx;ix[k++]=a;ix[k++]=b;ix[k++]=a+1;ix[k++]=b;ix[k++]=b+1;ix[k++]=a+1}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(new T.BufferAttribute(ix,1));return g}
 const LEVEL={value:0},BOX={value:new T.Vector4(0,0,0,0)}; // centre x,z and half width of the detailed patch
-function ground(map,patch){const m=new T.MeshStandardMaterial({map,roughness:1,metalness:0});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uBox:BOX,uLevel:LEVEL},ocean?{uSky:sea.uSky,uFoam:sea.uFoam,uTp:sea.uTp,uShore:sea.uShore}:{});
+function ground(map,patch){const m=new T.MeshStandardMaterial({map,roughness:1,metalness:0});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uBox:BOX,uLevel:LEVEL},ocean?{uSky:sea.uSky,uFoam:sea.uFoam,uTp:sea.uTp,uShore:sea.uShore}:{uCoast:sea.uCoast});
  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;${patch?'attribute vec3 kind;varying vec3 vK;':''}`).replace('#include <project_vertex>',`#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;${patch?'vK=kind;':''}`);
- s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;${patch?'varying vec3 vK;float lamp=0.,rock=0.,rockH=0.,rock2=0.,film=0.,gloss=0.;uniform float uLevel;uniform sampler2D uShore;':''}uniform vec4 uBox;${ocean?NEARSKY+ROCK:SKY}`)
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;${patch?'varying vec3 vK;float lamp=0.,rock=0.,rockH=0.,rock2=0.,film=0.,gloss=0.;uniform float uLevel;uniform sampler2D uShore;':''}${ocean?'':'uniform sampler2D uCoast;'}uniform vec4 uBox;${ocean?NEARSKY+ROCK:SKY}`)
  .replace('#include <map_fragment>',patch?`#include <map_fragment>
  vec3 fN=normalize(cross(dFdx(vW),dFdy(vW)));if(fN.y<0.)fN=-fN;float bldg=smoothstep(.1,.5,vK.y)*step(vK.y,1.25),pierK=smoothstep(2.3,2.8,vK.y),tree=smoothstep(1.25,1.7,vK.y)*(1.-pierK),steep=smoothstep(.72,.42,fN.y);float far=length(vW-cameraPosition);
  {vec3 c=diffuseColor.rgb;float g=dot(c,vec3(.3,.6,.1));c=mix(vec3(g),c,1.38);c=pow(max(c,0.),vec3(1.22))*1.16;
@@ -105,7 +105,7 @@ function ground(map,patch){const m=new T.MeshStandardMaterial({map,roughness:1,m
    float damp=smoothstep(hi2+.5,hi2-.05,ysea);c=mix(c,c*vec3(.5,.49,.5),damp*.8);film=low*smoothstep(top+.012,top-.02,ysea);gloss=low*damp;
    float lc=texture2D(uFoam,vW.xz/17.).r*.6+texture2D(uFoam,vW.xz/5.3+.4).r*.45,ed=smoothstep(top-.17,top-.01,ysea)*step(ysea,top);float fo=film*smoothstep(1.-ed*.85-.12*(1.-cy),1.2-ed*.85,lc+.12);c=mix(c,vec3(.1,.13,.12),film*.45);c=mix(c,vec3(.74,.77,.78),fo*.92);film*=1.-fo;}
   c=mix(c,mix(vec3(.105,.115,.09),vec3(.05,.065,.055),rock),smoothstep(.2,-.5,ysea));`:''}
-  c*=1.-vK.z*.6;diffuseColor.rgb=c;}`:`if(max(abs(vW.x-uBox.x),abs(vW.z-uBox.y))<uBox.z*.975&&(vW.y>-3.||uFade>.99))discard;
+  c*=1.-vK.z*.6;${ocean?'':`{vec3 w=texture2D(uCoast,vec2(vW.x/80000.+.5,.5-vW.z/45000.)).rgb;w=mix(vec3(dot(w,vec3(.3,.6,.1))),w,1.15);w=pow(max(w,0.),vec3(1.12))*1.08;vec2 q=abs(vW.xz-uBox.xy)/uBox.z;float e=length(max(q-.45,0.))/.5;c=mix(c,w,smoothstep(.15,.95,e));}`}diffuseColor.rgb=c;}`:`if(max(abs(vW.x-uBox.x),abs(vW.z-uBox.y))<uBox.z*.975&&(vW.y>-3.||uFade>.99))discard;
  #include <map_fragment>
  {float g=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(vec3(g),diffuseColor.rgb,1.15);diffuseColor.rgb=pow(max(diffuseColor.rgb,0.),vec3(1.12))*1.08;${ocean?'float fr=length(vW-cameraPosition);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.125,.135,.08)*(.75+.5*vn(vW.xz/340.)),smoothstep(1500.,5000.,fr)*.72);':''}}`)
  .replace('#include <normal_fragment_maps>',patch?`#include <normal_fragment_maps>
@@ -269,8 +269,8 @@ function place(p){const h=p.head*R2+drag[0],t=clamp(p.pitch*R2+drag[1],p.fov?-.1
  const m=smooth(2600,11000,p.r)*1;if(Math.abs(m-mapness)>.004||(m!==mapness&&(m===0||m===1))){mapness=m;relight()}
  const a=1-smooth(5000,14000,p.r);U.uFade.value=a;if(nearSea)nearSea.visible=a>0;farSea.visible=!ocean&&!!on&&a>0;if(ocean&&on)ocean.follow(level)}
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-function fly(to,ms,from=pose){if(calm.matches||document.hidden){pose={...to};dirty();return Promise.resolve()}const a={...from},dh=((to.head-a.head+540)%360)-180;return new Promise(done=>{let t0=0;flight=now=>{t0=t0||now;const u=clamp((now-t0)/ms,0,1),k=ease(u),r=Math.exp(lerp(Math.log(a.r),Math.log(to.r),k)),g=Math.abs(a.r-to.r)<1?k:clamp((a.r-r)/(a.r-to.r),0,1),tl=smooth(.42,1,k);
-  pose={y:lerp(a.y??8,to.y??8,g),fov:to.fov?lerp(a.fov||36,to.fov,k):undefined,ride:lerp(a.ride||0,to.ride||0,smooth(.8,1,k)),x:lerp(a.x,to.x,g),z:lerp(a.z,to.z,g),r,pitch:lerp(a.pitch,to.pitch,tl),head:a.head+dh*tl};if(u>=1){pose={...to};flight=null;done()}}})}
+function fly(to,ms,from=pose,hop=0){if(calm.matches||document.hidden){pose={...to};dirty();return Promise.resolve()}const a={...from},dh=((to.head-a.head+540)%360)-180;return new Promise(done=>{let t0=0;flight=now=>{t0=t0||now;const u=clamp((now-t0)/ms,0,1),k=ease(u),r=Math.exp(lerp(Math.log(a.r),Math.log(to.r),k)),g=Math.abs(a.r-to.r)<1?k:clamp((a.r-r)/(a.r-to.r),0,1),tl=smooth(.42,1,k);
+  pose={y:lerp(a.y??8,to.y??8,g)+Math.sin(Math.PI*k)*hop,fov:to.fov?lerp(a.fov||36,to.fov,k):undefined,ride:lerp(a.ride||0,to.ride||0,smooth(.8,1,k)),x:lerp(a.x,to.x,g),z:lerp(a.z,to.z,g),r,pitch:lerp(a.pitch,to.pitch,tl),head:a.head+dh*tl};if(u>=1){pose={...to};flight=null;done()}}})}
 let slow=0,count=0,bob=0,flight=null,need=2,seen=true;const dirty=()=>{need=2};
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;dirty()}).observe(hero);
 function size(){const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?52:36;if(!ID&&!flight&&pose)fit();dirty()}
@@ -285,7 +285,7 @@ function frame(now){requestAnimationFrame(frame);if(!seen||!pose)return;if(fligh
 /* ---------- several views of one beach, to compare ---------- */
 async function setupViews(){try{const r=await fetch(DATA+ID+'-ridge.json'+V).then(r=>r.json()),n=r.e.length,d=new Float32Array(n*4);for(let i=0;i<n;i++){d[i*4]=r.e[i];d[i*4+1]=r.far[i]}const t=new T.DataTexture(d,n,1,T.RGBAFormat,T.FloatType);t.minFilter=t.magFilter=gl.extensions.get('OES_texture_float_linear')?T.LinearFilter:T.NearestFilter;t.needsUpdate=true;ocean.bg.uniforms.uRidge.value=t;ocean.bg.uniforms.uRz.value.set(r.from,r.span)}catch(e){}
  const n=document.createElement('nav');n.id='views';n.setAttribute('aria-label','Compare views');n.innerHTML=VIEWS.map((v,i)=>`<button data-v="${i}" aria-pressed="${i===view}">${v.name}</button>`).join('');hero.append(n);
- n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=+b.dataset.v;drag=[0,0];slow=count=0;gl.setPixelRatio(RATIO);size();for(const x of n.children)x.setAttribute('aria-pressed',x===b);history.replaceState(null,'','#'+VIEWS[view].id);fly(viewPose(VIEWS[view]),3200)})}
+ n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=+b.dataset.v;drag=[0,0];slow=count=0;gl.setPixelRatio(RATIO);size();for(const x of n.children)x.setAttribute('aria-pressed',x===b);history.replaceState(null,'','#'+VIEWS[view].id);fly(viewPose(VIEWS[view]),3200,pose,60*UP)})} // rise on the way, over any trees and buildings
 
 /* ---------- map page: pins, drag, zoom ---------- */
 let zoomed='all',labels=[];const layer=$('pins');
